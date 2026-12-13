@@ -94,3 +94,10 @@
 - Improved book-cover presentation and catalog card proportions for phone and desktop layouts.
 - Simplified the responsive navigation and updated the PWA theme color.
 - Preserved the existing local publishing, account prototype, catalog, reader, favorites, history, and backup features.
+
+
+## v1.11.0
+- Rebuilt the homepage around a compact book-library layout: welcome panel, category rail, latest books, and series shelf.
+- Reorganized the header with compact navigation, account access, connection status, and a working light/dark theme toggle.
+- Added dynamic homepage sections populated from locally stored works and series.
+- Refined book cards, cover proportions, spacing, and mobile layout while preserving existing creator, reader, account prototype, collection, history, and backup flows.
