@@ -82,3 +82,8 @@
 - Added continue-reading actions from the history list.
 - Included history in backup export/import with validation and rollback when local persistence fails.
 - History remains private to the current browser/device.
+
+## Persiapan v2.0 (belum dirilis)
+- Added a Cloudflare Worker API foundation for username/password accounts and server-owned work CRUD.
+- Added D1 schema for users, sessions, works, favorites, reading progress, bookmarks, follows, comments, reports, and creator drafts.
+- Added setup documentation and explicit production blockers. The public frontend remains local-only; no live server account or sync is claimed.
