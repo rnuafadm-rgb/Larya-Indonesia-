@@ -70,8 +70,12 @@ async function readJson(request) {
   if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) throw Object.assign(new Error("Ukuran permintaan terlalu besar."), { status: 413 });
   try { return JSON.parse(raw || "{}"); } catch { throw Object.assign(new Error("Format JSON tidak valid."), { status: 400 }); }
 }
-function publicUser(row) {
-  return { id: row.id, username: row.username, displayName: row.display_name, role: row.role, createdAt: row.created_at };
+function isConfiguredOwner(user, env) {
+  const configured = String(env.OWNER_USERNAME || '').trim().toLowerCase();
+  return !!configured && !!user && user.role === 'owner' && String(user.username || '').toLowerCase() === configured;
+}
+function publicUser(row, env) {
+  return { id: row.id, username: row.username, displayName: row.display_name, role: isConfiguredOwner(row, env) ? 'owner' : row.role, createdAt: row.created_at };
 }
 async function currentUser(request, env) {
   const token = getCookie(request, SESSION_COOKIE);
@@ -115,7 +119,7 @@ function rowToWork(row) {
   let chapters = [];
   try { chapters = JSON.parse(row.chapters_json || "[]"); } catch {}
   return {
-    id: row.id, title: row.title, category: row.category, author: row.author,
+    id: row.id, ownerId: row.owner_id, title: row.title, category: row.category, author: row.author,
     workType: row.work_type, seriesName: row.series_name, relatedWork: row.related_work,
     genre: row.genre, synopsis: row.synopsis, visibility: row.visibility,
     chapters, createdAt: row.created_at, updatedAt: row.updated_at
@@ -139,7 +143,10 @@ async function handle(request, env) {
     const username = String(data.username || "").trim().toLowerCase();
     const display = String(data.displayName || username).trim().slice(0, 60);
     const password = String(data.password || "");
-    const role = ["reader", "writer-reader", "reader-writer"].includes(data.role) ? data.role : "reader";
+    const configuredOwner = String(env.OWNER_USERNAME || '').trim().toLowerCase();
+    const claimingOwner = !!configuredOwner && username === configuredOwner;
+    if (claimingOwner && (!env.OWNER_SETUP_KEY || String(data.ownerSetupKey || '') !== String(env.OWNER_SETUP_KEY))) return json({ error: 'Kunci pendaftaran pemilik tidak valid.' }, 403);
+    const role = claimingOwner ? 'owner' : (['reader', 'writer'].includes(data.role) ? data.role : 'reader');
     if (!/^[a-z0-9_]{3,24}$/.test(username)) return json({ error: "Nama pengguna harus 3–24 karakter: huruf kecil, angka, atau garis bawah." }, 400);
     if (password.length < 10 || password.length > 128) return json({ error: "Kata sandi harus 10–128 karakter." }, 400);
     const salt = crypto.getRandomValues(new Uint8Array(16));
@@ -152,7 +159,7 @@ async function handle(request, env) {
       return json({ error: "Nama pengguna sudah digunakan." }, 409);
     }
     const token = await createSession(user, env);
-    return json({ user: publicUser(user) }, 201, { "set-cookie": `${SESSION_COOKIE}=${encodeURIComponent(token)}; ${cookieOptions(env, SESSION_SECONDS)}` });
+    return json({ user: publicUser(user, env) }, 201, { "set-cookie": `${SESSION_COOKIE}=${encodeURIComponent(token)}; ${cookieOptions(env, SESSION_SECONDS)}` });
   }
 
   if (method === "POST" && path === "/api/login") {
@@ -164,7 +171,7 @@ async function handle(request, env) {
     const calculated = await passwordHash(password, fromBase64Url(user.password_salt));
     if (!safeEqual(calculated, user.password_hash)) return json({ error: "Nama pengguna atau kata sandi tidak cocok." }, 401);
     const token = await createSession(user, env);
-    return json({ user: publicUser(user) }, 200, { "set-cookie": `${SESSION_COOKIE}=${encodeURIComponent(token)}; ${cookieOptions(env, SESSION_SECONDS)}` });
+    return json({ user: publicUser(user, env) }, 200, { "set-cookie": `${SESSION_COOKIE}=${encodeURIComponent(token)}; ${cookieOptions(env, SESSION_SECONDS)}` });
   }
 
   if (method === "POST" && path === "/api/logout") {
@@ -175,7 +182,14 @@ async function handle(request, env) {
 
   if (method === "GET" && path === "/api/me") {
     const user = await currentUser(request, env);
-    return user ? json({ user: publicUser(user) }) : json({ user: null }, 401);
+    return user ? json({ user: publicUser(user, env) }) : json({ user: null }, 401);
+  }
+
+  if (method === "GET" && path === "/api/admin/works") {
+    const user = await requireUser(request, env);
+    if (!isConfiguredOwner(user, env)) return json({ error: 'Akses khusus pemilik Larya.' }, 403);
+    const result = await env.DB.prepare("SELECT * FROM works ORDER BY updated_at DESC LIMIT 500").all();
+    return json({ works: (result.results || []).map(rowToWork) });
   }
 
   if (method === "GET" && path === "/api/works") {
@@ -196,11 +210,12 @@ async function handle(request, env) {
     const user = await requireUser(request, env);
     const row = await env.DB.prepare("SELECT * FROM works WHERE id=?1").bind(id).first();
     if (!row) return json({ error: "Karya tidak ditemukan." }, 404);
-    if (row.owner_id !== user.id) return json({ error: "Kamu tidak memiliki izin untuk mengubah karya ini." }, 403);
     if (method === "DELETE") {
+      if (row.owner_id !== user.id && !isConfiguredOwner(user, env)) return json({ error: "Kamu tidak memiliki izin untuk menghapus karya ini." }, 403);
       await env.DB.prepare("DELETE FROM works WHERE id=?1").bind(id).run();
       return json({ ok: true });
     }
+    if (row.owner_id !== user.id) return json({ error: "Kamu tidak memiliki izin untuk mengubah karya ini." }, 403);
     if (method === "PUT") {
       const work = validateWork(await readJson(request));
       await env.DB.prepare("UPDATE works SET title=?1,category=?2,author=?3,work_type=?4,series_name=?5,related_work=?6,genre=?7,synopsis=?8,visibility=?9,chapters_json=?10,updated_at=datetime('now') WHERE id=?11")
