@@ -92,3 +92,8 @@ Tambahkan repository Actions secrets berikut di GitHub (Settings → Secrets and
 Jangan menaruh nilai secret di source code, issue, atau percakapan. Setelah secret tersedia, buka **Actions → Deploy Larya API (Cloudflare Worker) → Run workflow**. Workflow akan menerapkan skema terbaru, memasang dua secret pemilik ke Worker, dan melakukan deploy. Workflow tidak membuat akun Cloudflare atau database D1 untuk pengguna.
 
 **Batas aktivasi:** Worker yang berhasil di-deploy belum otomatis mengaktifkan dompet pada website. Frontend masih memakai akun lokal; integrasi akun server dan jalur API satu-origin perlu diselesaikan sebelum transaksi Koin/Kontrak dapat dipakai dari situs publik. Domain/route API yang satu-site juga diperlukan agar cookie sesi aman bekerja konsisten pada browser mobile.
+
+
+## v1.25.1 — health check dan tes HTTP
+
+`GET /api/health` dapat dipanggil sebelum D1 terpasang dan mengembalikan `databaseConfigured: true|false`. Ini membedakan Worker yang hidup dari backend yang databasenya belum dikonfigurasi. CI juga menjalankan `node --test tests/test_worker.mjs` untuk memeriksa health, CORS preflight, origin yang ditolak, dan respons endpoint saat D1 belum ada.
