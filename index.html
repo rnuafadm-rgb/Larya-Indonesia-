@@ -334,11 +334,12 @@ body.larya-dark .announcementTitle,body.larya-dark .announcementTitle h1{color:#
   </div>
  </nav>
 </div>
+<dialog id="coinDialog" style="width:min(560px,calc(100% - 28px));border:1px solid var(--line);border-radius:20px;padding:22px;color:var(--txt);background:var(--panel);box-shadow:0 20px 60px #0003"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 style="margin:0">Dompet & Kontrak Kreator</h2><button type="button" class="secondary" id="closeCoinDialog" aria-label="Tutup">✕</button></div><p class="muted">Koin hanya dapat diperoleh melalui kontrak yang disetujui admin Larya.</p><div class="panel"><b>Alur pembayaran</b><ol><li>Penulis mengajukan karya untuk kontrak.</li><li>Admin memeriksa dan menyetujui atau menolak kontrak.</li><li>Imbalan dicatat setelah ketentuan kontrak dipenuhi.</li><li>Penulis mengajukan pencairan ke DANA atau metode yang terintegrasi.</li><li>Status transfer diperbarui berdasarkan konfirmasi penyedia pembayaran.</li></ol></div><div class="warning"><b>Belum aktif untuk transaksi nyata.</b> Akun Larya masih lokal dan backend belum diterapkan. Belum ada pengajuan kontrak ke admin, saldo uang, atau transfer DANA. Aktivasi memerlukan server/database, panel admin, verifikasi, dan integrasi penyedia pembayaran resmi.</div><div class="tools"><button type="button" id="closeCoinDialogBottom">Mengerti</button></div></dialog>
 <main class="wrap">
 <section id="home" class="page bookshelfPage">
  <div class="librarySwitch" role="tablist" aria-label="Jenis koleksi">
   <button id="bookTab" class="libraryTab active" type="button" role="tab" aria-selected="true" onclick="setHomeMode('books')"><span>♧</span> Buku</button>
-  <button id="seriesTab" class="libraryTab" type="button" role="tab" aria-selected="false" onclick="setHomeMode('series')"><span>Ⅲ</span> Seri</button>
+  <button id="seriesTab" class="libraryTab" type="button" role="tab" aria-selected="false" onclick="setHomeMode('series')"><span>Ⅲ</span> Kelompok</button>
  </div>
  <div id="booksPanel" class="libraryPanel">
   <div id="homeLatestGrid" class="bookGrid" aria-label="Daftar buku"></div>
@@ -346,7 +347,7 @@ body.larya-dark .announcementTitle,body.larya-dark .announcementTitle h1{color:#
  </div>
  <div id="seriesPanel" class="libraryPanel hidden">
   <div id="homeSeriesGrid" class="seriesShelf"></div>
-  <div id="homeSeriesEmpty" class="empty shelfEmpty"><div class="emptyBook">Ⅲ</div><h3>Belum ada seri</h3><p>Tambahkan nama seri melalui Studio Kreator. Karya yang memiliki nama seri sama akan dikelompokkan di rak ini.</p><button type="button" data-go="publish">＋ Buat karya dalam seri</button></div>
+  <div id="homeSeriesEmpty" class="empty shelfEmpty"><div class="emptyBook">Ⅲ</div><h3>Belum ada kelompok karya</h3><p>Hubungkan sekuel, prekuel, spin-off, atau cerita sampingan ke karya yang sudah ada. Larya membentuk kelompok secara otomatis.</p><button type="button" data-go="publish">＋ Hubungkan karya</button></div>
  </div>
 </section>
 <section id="detail" class="page hidden detailPage"><div id="detailContent"></div></section>
@@ -357,7 +358,7 @@ body.larya-dark .announcementTitle,body.larya-dark .announcementTitle h1{color:#
 <div><label for="title">Judul karya *</label><input class="field" id="title" maxlength="100" required placeholder="Contoh: Ancient"></div>
 <div><label for="category">Kategori *</label><select class="field" id="category"><option>Novel</option><option>Cerita Pendek</option><option>Komik</option><option>Manga</option><option>Manhwa</option><option>Manhua</option><option>Webtoon</option><option>Puisi</option><option>Visual Novel</option><option>Lainnya</option></select></div>
 <div id="customCategoryWrap" class="hidden"><label for="customCategory">Kategori baru</label><input class="field" id="customCategory" maxlength="40" placeholder="Tulis kategori"></div>
-<div><label for="visibility">Status karya</label><select class="field" id="visibility"><option value="private">Pribadi · hanya saya</option><option value="public">Publik · tampil di katalog</option></select><p class="small muted">Karya pribadi hanya terlihat oleh akun pembuat pada browser ini.</p></div><div><label for="author">Nama kreator</label><input class="field" id="author" maxlength="60" readonly aria-readonly="true"><p class="small muted">Diisi otomatis dari nama tampilan akunmu. Tidak perlu mengetik ulang setiap menerbitkan karya.</p></div><div><label for="workType">Jenis karya</label><select class="field" id="workType"><option value="Mandiri">Karya mandiri</option><option value="Sekuel">Sekuel</option><option value="Prekuel">Prekuel</option><option value="Spin-off">Spin-off</option><option value="Cerita sampingan">Cerita sampingan</option></select><div class="small muted">Pilih salah satu karya yang sudah tersimpan. Karya yang dihubungkan akan masuk ke kelompok yang sama secara otomatis; tidak perlu mengisi nama seri.</div></div><div id="seriesNameWrap" class="hidden"><label for="seriesName">Nama kelompok (opsional)</label><input class="field" id="seriesName" maxlength="80" placeholder="Kosongkan untuk mengikuti kelompok karya terkait"></div><div id="relatedWorkWrap" class="hidden"><label for="relatedWork">Pilih karya yang berkaitan</label><select class="field" id="relatedWork"><option value="">Pilih karya...</option></select></div>
+<div><label for="visibility">Status karya</label><select class="field" id="visibility"><option value="private">Pribadi · hanya saya</option><option value="public">Publik · tampil di katalog</option></select><p class="small muted">Karya pribadi hanya terlihat oleh akun pembuat pada browser ini.</p></div><div><label for="author">Nama kreator</label><input class="field" id="author" maxlength="60" readonly aria-readonly="true"><p class="small muted">Diisi otomatis dari nama tampilan akunmu. Tidak perlu mengetik ulang setiap menerbitkan karya.</p></div><div><label for="workType">Jenis karya</label><select class="field" id="workType"><option value="Mandiri">Karya mandiri</option><option value="Sekuel">Sekuel</option><option value="Prekuel">Prekuel</option><option value="Spin-off">Spin-off</option><option value="Cerita sampingan">Cerita sampingan</option></select><div class="small muted">Pilih karya yang sudah tersimpan. Kelompok dan judul kelompok ditentukan otomatis dari hubungan karya.</div></div><div id="seriesNameWrap" class="hidden"><label for="seriesName">Nama kelompok (opsional)</label><input class="field" id="seriesName" maxlength="80" placeholder="Kosongkan untuk mengikuti kelompok karya terkait"></div><div id="relatedWorkWrap" class="hidden"><label for="relatedWork">Pilih karya yang berkaitan</label><select class="field" id="relatedWork"><option value="">Pilih karya...</option></select></div>
 <div><label for="genre">Genre dan tema</label><input class="field" id="genre" maxlength="100" placeholder="Fantasi, komedi, psikologi..."></div>
 <div class="wide"><label for="synopsis">Sinopsis</label><textarea class="field" id="synopsis" maxlength="1200" placeholder="Gambaran singkat karya..."></textarea></div><div class="wide"><label for="characters">Daftar karakter (opsional)</label><textarea class="field" id="characters" maxlength="1500" placeholder="Nama karakter, pisahkan dengan koma atau baris baru. Contoh: Rui, Loki, Ellen"></textarea><div class="small muted">Nama karakter akan ditampilkan pada halaman detail karya.</div></div>
 <div class="wide"><label for="cover">Sampul karya (opsional)</label><input class="field" id="cover" type="file" accept="image/png,image/jpeg,image/webp"><div class="small muted">Unggah sampul yang kamu miliki atau berhak gunakan. Ukuran file maksimal 1,5 MB.</div><div id="coverPreview"></div></div>
@@ -589,19 +590,19 @@ function renderHome(){
  const grid=document.getElementById('homeLatestGrid'),empty=document.getElementById('homeLatestEmpty');
  if(grid)grid.innerHTML=all.map(bookShelfCard).join('');
  if(empty)empty.classList.toggle('hidden',all.length>0);
- const groups=new Map();
- works.filter(w=>String(w.seriesName||'').trim()).forEach(w=>{
-  const key=String(w.seriesName).trim();
-  if(!groups.has(key))groups.set(key,[]);
-  groups.get(key).push(w);
- });
+ const byTitle=new Map(); works.forEach(w=>{const k=String(w.title||'').trim().toLocaleLowerCase('id');if(k&&!byTitle.has(k))byTitle.set(k,w)});
+ const edges=new Map(works.map(w=>[w.id,new Set()]));
+ works.forEach(w=>{let target=w.relatedWorkId?works.find(x=>x.id===w.relatedWorkId&&x.id!==w.id):null;if(!target&&w.relatedWork)target=byTitle.get(String(w.relatedWork).trim().toLocaleLowerCase('id'))||null;if(target&&target.id!==w.id){edges.get(w.id)?.add(target.id);edges.get(target.id)?.add(w.id)}});
+ const visited=new Set(),groups=[];
+ works.forEach(first=>{if(visited.has(first.id))return;const stack=[first.id],items=[];visited.add(first.id);while(stack.length){const id=stack.pop(),item=works.find(w=>w.id===id);if(item)items.push(item);for(const next of edges.get(id)||[])if(!visited.has(next)){visited.add(next);stack.push(next)}}if(items.length<2)return;items.sort((a,b)=>String(a.createdAt||'').localeCompare(String(b.createdAt||'')));groups.push({name:items[0].title||'Kelompok karya',items})});
  const sg=document.getElementById('homeSeriesGrid'),se=document.getElementById('homeSeriesEmpty');
- if(sg)sg.innerHTML=[...groups.entries()].map(([name,items])=>{
-  const spines=items.slice(0,6).map(w=>'<button class="seriesSpine" type="button" onclick="openWorkDetail(\''+w.id+'\')" aria-label="Buka '+esc(w.title)+'"><span>'+esc(w.title)+'</span></button>').join('');
-  return '<article class="seriesCase"><div class="seriesBooks">'+spines+'</div><button class="seriesBase" type="button" data-series="'+esc(name)+'" onclick="openSeriesFrom(this)"><span class="seriesDot">●</span><strong>'+esc(name)+'</strong><span class="seriesCount">'+items.length+' Buku</span><b>›</b></button></article>';
+ if(sg)sg.innerHTML=groups.map(({name,items})=>{
+  const spines=items.slice(0,8).map(w=>'<button class="seriesSpine" type="button" onclick="openWorkDetail(\''+w.id+'\')" aria-label="Buka '+esc(w.title)+'"><span>'+esc(w.title)+'</span></button>').join('');
+  return '<article class="seriesCase"><div class="seriesBooks">'+spines+'</div><button class="seriesBase" type="button" data-series="'+esc(name)+'" onclick="openSeriesFrom(this)"><span class="seriesDot">●</span><strong>'+esc(name)+'</strong><span class="seriesCount">'+items.length+' Karya</span><b>›</b></button></article>';
  }).join('');
- if(se)se.classList.toggle('hidden',groups.size>0);
+ if(se)se.classList.toggle('hidden',groups.length>0);
 }
+const coinDialog=document.getElementById('coinDialog');document.getElementById('coinInfo')?.addEventListener('click',()=>coinDialog?.showModal());document.getElementById('closeCoinDialog')?.addEventListener('click',()=>coinDialog?.close());document.getElementById('closeCoinDialogBottom')?.addEventListener('click',()=>coinDialog?.close());
 const themeButton=document.getElementById('themeToggle');
 function applyTheme(dark){document.body.classList.toggle('larya-dark',dark);if(themeButton){themeButton.textContent=dark?'☀':'◐';themeButton.setAttribute('aria-label',dark?'Gunakan tema terang':'Gunakan tema gelap');themeButton.title=dark?'Gunakan tema terang':'Gunakan tema gelap'}}
 let darkTheme=localStorage.getItem('larya_theme')==='dark';applyTheme(darkTheme);
