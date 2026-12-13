@@ -37,6 +37,9 @@ jobs:
       - name: Check Worker syntax
         working-directory: backend/worker
         run: node --check src/index.js
+      - name: Test Worker HTTP behavior
+        working-directory: backend/worker
+        run: node --test tests/test_worker.mjs
       - name: Test D1 schema and coin contract invariants
         working-directory: backend/worker
         run: python -m unittest discover -s tests -p 'test_*.py' -v
