@@ -1,4 +1,4 @@
-const CACHE = "larya-v1-8-0";
+const CACHE = "larya-v1-9-0";
 const CORE_FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", event => {
