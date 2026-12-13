@@ -29,6 +29,9 @@ Bookmark per bagian, pengaturan ukuran teks pembaca, serta backup/restore untuk 
 ## v1.4 — Penemuan katalog lokal
 Filter genre, pengurutan katalog, pesan pencarian tanpa hasil, dan timestamp karya. Seluruh pencarian masih bekerja pada data lokal di browser.
 
+## v1.5 — Preferensi tampilan pembaca
+Tema teks gelap, terang, dan sepia; preferensi tersimpan lokal dan tercakup dalam backup.
+
 ## v2.0 — Akun dan profil
 Autentikasi di server Larya sendiri tanpa kewajiban Gmail/email, pemulihan akun melalui mekanisme Larya, profil pembaca/kreator, nama pena, pengaturan privasi, kontrol sesi, serta hak akses yang jelas. Tidak menyimpan kata sandi dalam bentuk teks biasa.
 
