@@ -87,3 +87,10 @@
 - Added a Cloudflare Worker API foundation for username/password accounts and server-owned work CRUD.
 - Added D1 schema for users, sessions, works, favorites, reading progress, bookmarks, follows, comments, reports, and creator drafts.
 - Added setup documentation and explicit production blockers. The public frontend remains local-only; no live server account or sync is claimed.
+
+
+## v1.10.0
+- Refreshed the interface with a warm ivory background, white rounded panels, subtle shadows, and forest-green actions inspired by the supplied visual reference.
+- Improved book-cover presentation and catalog card proportions for phone and desktop layouts.
+- Simplified the responsive navigation and updated the PWA theme color.
+- Preserved the existing local publishing, account prototype, catalog, reader, favorites, history, and backup features.
