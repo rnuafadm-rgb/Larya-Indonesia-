@@ -438,7 +438,7 @@ body.larya-dark .card,body.larya-dark .panel,body.larya-dark .seriesCase,body.la
 
 <section id="reader" class="page hidden reader"><button class="secondary" data-go="detail">← Kembali ke detail karya</button><div id="readerContent" class="readerPanel" style="padding:22px;margin-top:15px"></div></section>
 </main>
-<footer class="footer"><div class="wrap"><b>Larya Indonesia</b> · Ruang membaca dan menerbitkan karya kreatif.<br>Versi 1.25.0 · Pembaruan kompatibilitas backend dan kesiapan layanan Koin & Kontrak.</div></footer>
+<footer class="footer"><div class="wrap"><b>Larya Indonesia</b> · Ruang membaca dan menerbitkan karya kreatif.<br>Versi 1.25.1 · Pemeriksaan kesehatan API dan pengujian HTTP Worker.</div></footer>
 <script>
 const KEY='larya_works_v01',FAV='larya_favs_v01',PROFILE='larya_profile_v02',ACCOUNTS='larya_accounts_v03',SESSION='larya_session_v03',READS='larya_read_progress_v1',HISTORY='larya_read_history_v1',BOOKMARKS='larya_chapter_bookmarks_v1',READER_FONT='larya_reader_font_v1',READER_THEME='larya_reader_theme_v1';let works=load(KEY,[]),favs=load(FAV,[]),readingProgress=load(READS,{}),readingHistory=load(HISTORY,[]),profile=load(PROFILE,{name:'',role:'reader'}),accounts=load(ACCOUNTS,[]),currentUser=load(SESSION,null),editing=null,coverData='';
 function load(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch{return d}}
