@@ -26,6 +26,9 @@ Draft otomatis saat mengetik, pemulihan draft per akun lokal, dan penghapusan dr
 ## v1.3 — Bookmark dan pengaturan pembaca
 Bookmark per bagian, pengaturan ukuran teks pembaca, serta backup/restore untuk preferensi dan bookmark. Semua masih lokal pada browser.
 
+## v1.4 — Penemuan katalog lokal
+Filter genre, pengurutan katalog, pesan pencarian tanpa hasil, dan timestamp karya. Seluruh pencarian masih bekerja pada data lokal di browser.
+
 ## v2.0 — Akun dan profil
 Autentikasi di server Larya sendiri tanpa kewajiban Gmail/email, pemulihan akun melalui mekanisme Larya, profil pembaca/kreator, nama pena, pengaturan privasi, kontrol sesi, serta hak akses yang jelas. Tidak menyimpan kata sandi dalam bentuk teks biasa.
 
