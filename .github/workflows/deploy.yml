@@ -21,16 +21,23 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Download website files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          for file in index.html manifest.webmanifest sw.js icon.svg; do
+            curl --fail --location --retry 3 --retry-all-errors \
+              "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/${file}" \
+              --output "dist/${file}"
+          done
+          touch dist/.nojekyll
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload website files
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: dist
       - name: Publish website
         id: deployment
         uses: actions/deploy-pages@v4
