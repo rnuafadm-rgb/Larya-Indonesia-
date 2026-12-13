@@ -11,11 +11,14 @@ Situs responsif, katalog lokal, editor karya, sampul, banyak bab, pencarian, fil
 ## v0.2 — Metadata karya dan identitas lokal
 Penanda prolog/bab/epilog dan bagian khusus, tipe seri/sekuel/prekuel/spin-off, label peran lokal pembaca/penulis, serta tautan baca per karya. Semua masih lokal sampai database online tersedia.
 
+## v0.3 — Akun lokal untuk pengujian
+Registrasi tanpa email/Gmail, login dengan nama pengguna dan kata sandi, pengaturan nama tampilan, label peran, penggantian kata sandi, serta pembatasan edit/hapus karya berdasarkan pemilik lokal. Data tetap tersimpan di browser dan belum sinkron.
+
 ## v1.0 — Rilis dasar yang stabil
 Pengujian di Android dan desktop, aksesibilitas, performa, validasi formulir, penanganan kesalahan penyimpanan, dokumentasi pengguna, kebijakan privasi, serta alur pelaporan bug.
 
 ## v2.0 — Akun dan profil
-Registrasi dan login yang aman, pemulihan akun, profil pembaca/kreator, nama pena, pengaturan privasi, kontrol sesi, serta hak akses yang jelas. Tidak menyimpan kata sandi dalam bentuk teks biasa.
+Autentikasi di server Larya sendiri tanpa kewajiban Gmail/email, pemulihan akun melalui mekanisme Larya, profil pembaca/kreator, nama pena, pengaturan privasi, kontrol sesi, serta hak akses yang jelas. Tidak menyimpan kata sandi dalam bentuk teks biasa.
 
 ## v3.0 — Database dan sinkronisasi
 Penyimpanan online, sinkronisasi lintas perangkat, penyimpanan sampul/berkas, backup server, pemulihan data, dan kebijakan retensi. Perlu pembatasan ukuran unggahan dan perlindungan spam.
