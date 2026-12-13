@@ -76,3 +76,9 @@
 - Added move-up and move-down controls for chapter/section ordering in Creator Studio.
 - Reordering and deletion trigger the existing local autosave draft mechanism.
 - Chapter content order is preserved in the work and JSON backup.
+
+## v1.9.0
+- Added a local reading-history list showing up to 30 recently opened works, last chapter, and timestamp.
+- Added continue-reading actions from the history list.
+- Included history in backup export/import with validation and rollback when local persistence fails.
+- History remains private to the current browser/device.
