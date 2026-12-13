@@ -17,3 +17,11 @@
 - Added chapter-section labels for Prologue, Chapter, Epilogue, Interlude, Author Note, Bonus, and Side Story.
 - Added per-work reading routes and share-link controls, with an explicit local-storage limitation notice.
 - Updated the prototype documentation and cache version.
+
+
+## v0.3.0
+- Added local registration and login using a username and password; no Gmail, email, phone number, or third-party identity provider is required.
+- Added local account settings for display name, reader/writer role, and password changes.
+- Added salted PBKDF2 password verification through the browser Web Crypto API; this remains a local prototype, not production authentication.
+- Added per-account ownership checks for editing and deleting newly created works.
+- Documented local-only account and data limitations.
