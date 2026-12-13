@@ -65,10 +65,10 @@ function safeEqual(a, b) {
 }
 async function readJson(request) {
   const length = Number(request.headers.get("Content-Length") || 0);
-  if (length > MAX_BODY_BYTES) throw new Error("Ukuran permintaan terlalu besar.");
+  if (length > MAX_BODY_BYTES) throw Object.assign(new Error("Ukuran permintaan terlalu besar."), { status: 413 });
   const raw = await request.text();
-  if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) throw new Error("Ukuran permintaan terlalu besar.");
-  return JSON.parse(raw || "{}");
+  if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) throw Object.assign(new Error("Ukuran permintaan terlalu besar."), { status: 413 });
+  try { return JSON.parse(raw || "{}"); } catch { throw Object.assign(new Error("Format JSON tidak valid."), { status: 400 }); }
 }
 function publicUser(row) {
   return { id: row.id, username: row.username, displayName: row.display_name, role: row.role, createdAt: row.created_at };
@@ -86,22 +86,23 @@ async function createSession(user, env) {
   const token = randomToken();
   const tokenHash = await sha256(token);
   const now = Math.floor(Date.now() / 1000);
+  await env.DB.prepare("DELETE FROM sessions WHERE expires_at<=?1").bind(now).run();
   await env.DB.prepare("INSERT INTO sessions(token_hash,user_id,expires_at,created_at) VALUES(?1,?2,?3,?4)")
     .bind(tokenHash, user.id, now + SESSION_SECONDS, now).run();
   return token;
 }
 function validateWork(input) {
-  if (!input || typeof input !== "object") throw new Error("Data karya tidak valid.");
+  if (!input || typeof input !== "object") throw Object.assign(new Error("Data karya tidak valid."), { status: 400 });
   const text = (v, max) => typeof v === "string" ? v.trim().slice(0, max) : "";
   const title = text(input.title, 100);
   const category = text(input.category, 50);
-  if (!title || !category) throw new Error("Judul dan kategori wajib diisi.");
+  if (!title || !category) throw Object.assign(new Error("Judul dan kategori wajib diisi."), { status: 400 });
   const chapters = Array.isArray(input.chapters) ? input.chapters.slice(0, 300).map((c, i) => ({
     kind: text(c?.kind, 40) || "Bab",
     title: text(c?.title, 120) || `Bagian ${i + 1}`,
     body: text(c?.body, 150000)
   })) : [];
-  if (!chapters.length || !chapters.some(c => c.body)) throw new Error("Karya harus memiliki isi bagian.");
+  if (!chapters.length || !chapters.some(c => c.body)) throw Object.assign(new Error("Karya harus memiliki isi bagian."), { status: 400 });
   const visibility = ["public", "unlisted", "private"].includes(input.visibility) ? input.visibility : "public";
   return {
     title, category, author: text(input.author, 60), workType: text(input.workType, 40) || "Mandiri",
@@ -186,7 +187,10 @@ async function handle(request, env) {
     const id = path.slice("/api/works/".length);
     if (!/^[a-zA-Z0-9_-]{1,80}$/.test(id)) return json({ error: "ID karya tidak valid." }, 400);
     if (method === "GET") {
-      const row = await env.DB.prepare("SELECT * FROM works WHERE id=?1 AND visibility IN ('public','unlisted')").bind(id).first();
+      const viewer = await currentUser(request, env);
+      const row = viewer
+        ? await env.DB.prepare("SELECT * FROM works WHERE id=?1 AND (visibility IN ('public','unlisted') OR owner_id=?2)").bind(id, viewer.id).first()
+        : await env.DB.prepare("SELECT * FROM works WHERE id=?1 AND visibility IN ('public','unlisted')").bind(id).first();
       return row ? json({ work: rowToWork(row) }) : json({ error: "Karya tidak ditemukan." }, 404);
     }
     const user = await requireUser(request, env);
@@ -208,6 +212,7 @@ async function handle(request, env) {
 
   if (method === "POST" && path === "/api/works") {
     const user = await requireUser(request, env);
+    if (user.role === "reader") return json({ error: "Peran Pembaca saja tidak dapat menerbitkan karya." }, 403);
     const work = validateWork(await readJson(request));
     const id = crypto.randomUUID();
     await env.DB.prepare("INSERT INTO works(id,owner_id,title,category,author,work_type,series_name,related_work,genre,synopsis,visibility,chapters_json) VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10,?11,?12)")
