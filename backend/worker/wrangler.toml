@@ -1,0 +1,16 @@
+name = "larya-indonesia-api"
+main = "src/index.js"
+compatibility_date = "2026-12-13"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "larya-indonesia"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[vars]
+ALLOWED_ORIGIN = "https://rnuafadm-rgb.github.io"
+# Untuk produksi, arahkan Worker ke domain Larya yang sama dengan situs
+# agar cookie HttpOnly first-party dapat digunakan.
+# COOKIE_DOMAIN = ".example.com"
