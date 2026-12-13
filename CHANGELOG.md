@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.15.0
+- Added a local Owner role: the first account on an existing browser is promoted once when no owner exists; the first new account is the owner on an empty browser.
+- Owner can delete any work directly from the home bookshelf, catalog cards, or work detail page without opening Creator Studio.
+- Writers retain edit/delete access to their own works only; owner can edit only their own works but can remove any work.
+- Deleting a work also clears its local chapters/images, favorites, reading progress, history, bookmarks, and drafts editing that work; direct references from other works are detached.
+- Aligned backend role values to reader/writer/owner and added owner-only server endpoints for listing all works and deleting any work.
+- Documented that the public frontend owner role remains browser-local until the backend is configured and integrated.
+
+
 ## v1.14.3
 - Added explicit account types: Reader and Writer.
 - Reader accounts can read, search, save favorites, and manage personal collections, but cannot open Creator Studio or publish works.
