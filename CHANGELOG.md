@@ -7,6 +7,10 @@
 
 # Changelog
 
+## v1.30.1 — Alur masuk Ruang Penulis
+- Pendaftaran atau login Penulis melalui tautan `?mode=writer` kini langsung dilanjutkan ke dasbor Penulis yang terpisah, bukan berhenti di halaman Akun.
+
+
 ## v1.30.0 — Ruang Penulis dan Panel Pemilik dipisahkan
 - Panel Pemilik kini hanya dapat membaca/meninjau karya, memberi nilai bintang 1–5, dan menghapus karya.
 - Hak edit Pemilik dicabut pada pemeriksaan tombol, akses Studio Kreator, dan penyimpanan naskah.
