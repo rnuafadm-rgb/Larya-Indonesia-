@@ -300,6 +300,50 @@ body.larya-dark .announcementTitle,body.larya-dark .announcementTitle h1{color:#
 }
 @media(prefers-reduced-motion:reduce){.shelfBook,.seriesSpine{transition:none}}
 .shelfItem{min-width:0;display:flex;flex-direction:column;gap:7px}.shelfManage{display:flex;justify-content:center}.shelfDelete{width:100%;padding:7px 10px;border-radius:9px;font-size:12px}.detailOwnerTools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+/* Larya v1.23.0 — unified interaction and overlay polish */
+:root{--line:#e9e8e2;--shadow-soft:0 12px 36px rgba(35,38,27,.10);--focus:rgba(91,111,69,.22)}
+button,input,textarea,select{ -webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button{box-shadow:none}
+button.secondary{border-color:transparent;background:#f2f2ed}
+button.secondary:hover{border-color:transparent;background:#e9ebe3;box-shadow:none}
+button.danger{border-color:transparent}
+input,textarea,select,.field{border:1px solid #e9e8e2!important;border-radius:14px!important;background:var(--panel)!important;box-shadow:none!important;transition:border-color .18s,background .18s}
+input:focus,textarea:focus,select:focus,.field:focus{border-color:#aab49b!important;outline:0!important;box-shadow:0 0 0 3px var(--focus)!important}
+textarea{resize:vertical}
+dialog{max-width:calc(100vw - 28px);max-height:min(86vh,820px);overflow:auto;border:0!important;border-radius:24px!important;padding:clamp(18px,4vw,28px)!important;box-shadow:0 24px 80px rgba(20,24,16,.24)!important;background:var(--panel)!important;color:var(--txt)!important}
+dialog::backdrop{background:rgba(25,29,22,.42);backdrop-filter:blur(5px)}
+dialog[open]{animation:laryaDialogIn .18s ease-out}
+@keyframes laryaDialogIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+dialog .panel,dialog .warning{border:0!important;border-radius:17px!important;padding:15px!important;background:var(--panel2)!important}
+dialog .tools{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+dialog button{min-height:42px}
+.panel,.card,.announcementCard,.chapterListCard,.detailSynopsis,.detailHeroCard{box-shadow:0 2px 12px rgba(35,38,27,.045)}
+hr{border:0;border-top:1px solid var(--line)}
+/* Remove decorative side rails and hard separators from interactive cards */
+.card,.panel,.seriesCase,.chapterListCard,.announcementCard,.detailSynopsis,.detailHeroCard,.detailLink,.chapterItem{border-color:transparent!important}
+.seriesCase,.chapterListCard,.announcementCard,.detailSynopsis,.detailHeroCard{box-shadow:0 3px 16px rgba(35,38,27,.055)}
+.detailLink,.chapterItem{box-shadow:none!important}
+.appMenu{border:0!important;border-radius:22px!important;box-shadow:var(--shadow-soft)!important;overflow:hidden}
+.appMenuGrid button{border:0!important;box-shadow:none!important}
+.librarySwitch{border:0!important;box-shadow:0 3px 16px rgba(35,38,27,.06)}
+.libraryTab{border:0!important}
+.seriesBase,.seriesSpine,.shelfBook{box-shadow:none}
+.toast,.toastMessage,[role="alert"],[role="status"]{border:0}
+body.larya-dark dialog{background:#222722!important;color:#ecefe8!important}
+body.larya-dark dialog .panel,body.larya-dark dialog .warning{background:#30382f!important;color:#e2e8dc!important}
+body.larya-dark input,body.larya-dark textarea,body.larya-dark select,body.larya-dark .field{background:#252b25!important;border-color:#3b4439!important;color:#edf0e9!important}
+body.larya-dark button.secondary{background:#30382f;color:#e2e8dc}
+body.larya-dark .card,body.larya-dark .panel,body.larya-dark .seriesCase,body.larya-dark .chapterListCard,body.larya-dark .announcementCard,body.larya-dark .detailSynopsis,body.larya-dark .detailHeroCard{border-color:transparent!important;box-shadow:0 3px 16px rgba(0,0,0,.12)}
+@media(max-width:600px){
+ dialog{width:calc(100% - 20px)!important;max-width:calc(100% - 20px)!important;max-height:88dvh;border-radius:21px!important;padding:18px!important}
+ dialog .tools button{flex:1}
+ input,textarea,select,.field{font-size:16px!important}
+ button{touch-action:manipulation}
+}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}*{scroll-behavior:auto!important;transition:none!important}}
+
 </style>
 <style>.writingWorkspaceHead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;margin:8px 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.writingWorkspaceHead strong{font:700 19px Georgia,serif}.writingWorkspaceHead p{margin:4px 0 0}.writingWorkspaceHint{font-size:12px;color:var(--muted)}.chapterRow{display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:12px;align-items:start}.chapterBody.writingArea{min-height:48vh;resize:vertical;line-height:1.8;font-size:16px;padding:17px}.liveWritingCount{display:flex;justify-content:flex-end;padding:7px 2px;font-variant-numeric:tabular-nums}.chapterRow .tools{position:sticky;top:90px}@media(max-width:600px){.chapterRow{grid-template-columns:minmax(0,1fr)}.chapterRow .tools{position:static;flex-direction:row!important}.chapterBody.writingArea{min-height:52vh;font-size:16px}.writingWorkspaceHead{align-items:flex-start;flex-direction:column}}</style></head>
 <body>
