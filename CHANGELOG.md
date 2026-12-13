@@ -101,3 +101,14 @@
 - Reorganized the header with compact navigation, account access, connection status, and a working light/dark theme toggle.
 - Added dynamic homepage sections populated from locally stored works and series.
 - Refined book cards, cover proportions, spacing, and mobile layout while preserving existing creator, reader, account prototype, collection, history, and backup flows.
+
+
+## v1.12.0
+- Rebuilt the home page around the reference bookshelf layout: compact identity header, coin display, theme control, centered **Buku / Seri** switch, and portrait book-cover grid.
+- Added a series shelf with vertical book spines and a title/count rail.
+- Added a dedicated work-detail page with cover and metadata, reading action, synopsis, creator row, character gallery, and chapter list.
+- Added optional character-name metadata in Creator Studio; names are retained in local drafts and backup import/export.
+- Added an announcements page for platform notices; the coin display is informational only and no top-up or payment service is active.
+- Preserved the existing local Creator Studio, catalog filters, accounts, favorites, reading progress/history, reader settings, and backup tools.
+- Updated the service-worker cache namespace to v1.12.0.
+- The service remains a local browser prototype; online accounts, shared publishing, cross-device sync, and monetization are not enabled.
