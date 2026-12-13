@@ -2,7 +2,9 @@
 
 **Larya Indonesia** adalah ruang membaca dan menerbitkan karya kreatif: novel, cerita pendek, komik, manga, manhwa, manhua, webtoon, puisi, naskah, visual novel, dan format lain.
 
-## Status — v1.12.1 (penyempurnaan teks antarmuka, data masih lokal)
+## Status — v1.15.0 (pengelolaan karya pemilik dari rak dan halaman detail; data masih lokal)
+
+Fitur terbaru v1.15.0: akun Pemilik lokal pada browser pertama, tombol hapus karya dari rak Buku, kartu katalog, dan halaman detail tanpa membuka Studio Kreator. Penulis tetap hanya dapat mengedit/menghapus karya sendiri. Penghapusan ikut membersihkan bab, gambar, favorit, progres, riwayat, bookmark, draf edit, dan referensi langsung yang menjadi tidak valid. Ini masih berlaku pada data browser setempat, bukan seluruh pengguna internet.
 
 Fitur yang sudah tersedia pada prototipe:
 - Katalog lokal, pencarian, dan filter kategori.
@@ -13,7 +15,7 @@ Fitur yang sudah tersedia pada prototipe:
 - Registrasi dan login akun lokal tanpa Gmail, email, nomor telepon, atau login pihak ketiga.
 - Pengaturan nama tampilan, label peran, dan penggantian kata sandi.
 - Kata sandi tidak disimpan sebagai teks biasa; prototipe memakai PBKDF2 melalui Web Crypto API.
-- Karya baru memiliki pemilik akun lokal; hanya akun pembuat yang dapat mengedit atau menghapusnya.
+- Karya baru memiliki pemilik akun lokal; penulis hanya dapat mengedit atau menghapus karyanya sendiri, sedangkan akun Pemilik lokal dapat menghapus karya mana pun pada browser ini.
 - Profil lokal dengan label **Pembaca • juga Penulis**, **Penulis • juga Pembaca**, atau **Pembaca**.
 - Tautan khusus per karya untuk membuka halaman detail karya.
 - PWA dasar dan cache offline.
@@ -75,7 +77,7 @@ Setiap sampul membuka halaman detail dengan susunan: kartu sampul dan informasi 
 
 Tampilan ini mengikuti posisi dan urutan pada screenshot referensi yang diberikan. Detail ukuran dan pembungkusan elemen menyesuaikan lebar layar. Saldo koin hanya elemen informasi; top-up dan pembayaran belum aktif.
 
-## Fondasi backend server (belum aktif)
+## Fondasi backend server dan pengelola global (belum aktif)
 
 Repository kini juga memuat rancangan backend di [backend/worker](./backend/worker/README.md): API Cloudflare Worker, skema D1, akun username/kata sandi tanpa Gmail, sesi cookie HttpOnly, serta operasi dasar karya. **Ini baru fondasi kode, bukan layanan online yang sudah berjalan.** Frontend v1.12.1 masih menggunakan penyimpanan lokal. Untuk mengaktifkannya dibutuhkan proyek Cloudflare, database D1, konfigurasi origin/domain, deployment Worker, pengujian keamanan, dan integrasi frontend. Jangan memasukkan rahasia server ke repository.
 
