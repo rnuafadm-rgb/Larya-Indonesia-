@@ -65,3 +65,8 @@ Hadiah kontrak baru masuk ke ledger ketika kontrak berstatus `accepted` kemudian
 4. Jalankan pengujian integrasi, kontrol akses, dan pemulihan data sebelum penggunaan publik.
 
 Belum tersedia pencairan uang, transfer DANA, kurs koin, atau sistem pembayaran. Jangan menjanjikan nilai uang dari saldo koin. Untuk perjanjian berbayar dan akun penyedia pembayaran, perlu proses legal dan keterlibatan wali yang sah bila diperlukan.
+
+## Catatan v1.24.1
+- CORS menerima `PATCH` untuk endpoint admin kontrak.
+- Penyelesaian kontrak dan pemberian koin dijalankan dalam satu `DB.batch()` transaksional.
+- Endpoint belum dapat dipakai publik sebelum D1 dan Worker dibuat, rahasia konfigurasi diisi, dan Worker di-deploy.
