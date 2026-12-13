@@ -1,3 +1,10 @@
+## v1.29.0 — Pemisahan peran Pemilik dan Penulis
+- Menghapus promosi otomatis akun pertama menjadi Pemilik; pendaftaran baru hanya dapat memilih Pembaca atau Penulis.
+- Memperjelas bahwa Pemilik adalah akun pengelola platform yang terpisah dari akun Penulis; Penulis hanya dapat mengelola karya miliknya sendiri.
+- Mempertahankan akun Pemilik lama yang sudah tersimpan agar hak pengelola tidak hilang secara tidak sengaja; akun tersebut tidak otomatis berubah menjadi Penulis.
+- Memperbarui keterangan hak akses dan cache PWA. Data karya dan akun yang sudah tersimpan tidak dihapus.
+- Catatan: peran pada prototipe ini masih tersimpan lokal di browser; pengamanan Pemilik yang sesungguhnya tetap memerlukan autentikasi dan otorisasi server.
+
 # Changelog
 
 ## v1.28.0 — pintu masuk pembaca, penulis, dan editor
