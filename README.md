@@ -2,7 +2,7 @@
 
 **Larya Indonesia** adalah ruang membaca dan menerbitkan karya kreatif: novel, cerita pendek, komik, manga, manhwa, manhua, webtoon, puisi, naskah, visual novel, dan format lain.
 
-## Status — v0.2.0 (prototipe)
+## Status — v0.3.0 (prototipe)
 
 Fitur yang sudah tersedia pada prototipe:
 - Katalog lokal, pencarian, dan filter kategori.
@@ -10,13 +10,17 @@ Fitur yang sudah tersedia pada prototipe:
 - Penanda hubungan karya: mandiri, seri, sekuel, prekuel, spin-off, antologi, atau cerita sampingan.
 - Banyak bagian dengan label **Prolog, Bab, Epilog, Interlude, Catatan Penulis, Bonus,** dan **Side Story**.
 - Edit dan hapus karya, favorit/koleksi, serta backup/pemulihan JSON.
+- Registrasi dan login akun lokal tanpa Gmail, email, nomor telepon, atau login pihak ketiga.
+- Pengaturan nama tampilan, label peran, dan penggantian kata sandi.
+- Kata sandi tidak disimpan sebagai teks biasa; prototipe memakai PBKDF2 melalui Web Crypto API.
+- Karya baru memiliki pemilik akun lokal; hanya akun pembuat yang dapat mengedit atau menghapusnya.
 - Profil lokal dengan label **Pembaca • juga Penulis**, **Penulis • juga Pembaca**, atau **Pembaca**.
 - Tautan khusus per karya untuk membuka halaman bacanya.
 - PWA dasar dan cache offline.
 
 ## Buka dan gunakan
 
-Situs dirancang responsif untuk ponsel Android dan desktop. Buka beranda, pilih **Studio** untuk menulis, atau **Jelajahi** untuk membaca. Menu **Identitas** mengatur nama tampilan dan label peran lokal.
+Situs dirancang responsif untuk ponsel Android dan desktop. Buka beranda, pilih **Studio** untuk menulis, atau **Jelajahi** untuk membaca. Menu **Akun** digunakan untuk mendaftar, masuk, keluar, dan mengubah pengaturan akun. Menu **Identitas** tetap tersedia untuk pengaturan profil lokal lama.
 
 ### Cara menerbitkan novel atau karya
 
@@ -35,13 +39,13 @@ Situs dirancang responsif untuk ponsel Android dan desktop. Buka beranda, pilih 
 - **Penulis • juga Pembaca:** fokus utama menulis, dan juga dapat membaca.
 - **Pembaca:** label pembaca saja; tidak menampilkan embel-embel penulis.
 
-Pada v0.2.0, label peran dan karya masih tersimpan di browser perangkat. Pilihan peran belum menjadi izin akun server.
+Pada v0.3.0, akun, sesi, peran, dan karya masih tersimpan di browser perangkat. Akun tidak memerlukan Gmail atau email, tetapi hanya berlaku pada browser/perangkat tempat akun dibuat. Ini belum merupakan autentikasi server dan belum dapat dipakai lintas perangkat. Jangan gunakan kata sandi yang sama dengan akun penting lain.
 
 ## Batasan yang perlu diketahui
 
-**v0.2.0 belum menjadi platform multi-pengguna online.** Data karya tersimpan di penyimpanan lokal browser. Tautan khusus saat ini adalah rute ke karya pada situs, tetapi orang lain belum otomatis dapat membaca karya jika data tersebut belum tersedia di browser mereka. Karya yang dibuat di satu perangkat tidak otomatis muncul di perangkat orang lain.
+**v0.3.0 belum menjadi platform multi-pengguna online.** Data karya tersimpan di penyimpanan lokal browser. Tautan khusus saat ini adalah rute ke karya pada situs, tetapi orang lain belum otomatis dapat membaca karya jika data tersebut belum tersedia di browser mereka. Karya yang dibuat di satu perangkat tidak otomatis muncul di perangkat orang lain.
 
-Login, database online, sinkronisasi, profil publik, komentar, komunitas, unggah gambar komik ke server, moderasi, dan monetisasi belum aktif. Jangan memasukkan kata sandi atau data pribadi ke kolom karya. Ekspor backup secara berkala.
+Database online, sinkronisasi, profil publik, komentar, komunitas, unggah gambar komik ke server, moderasi, dan monetisasi belum aktif. Akun lokal tidak dapat dipulihkan jika data browser terhapus atau perangkat berganti. Jangan memasukkan kata sandi atau data pribadi ke kolom karya. Ekspor backup secara berkala.
 
 ## Cara mengusulkan fitur berikutnya
 
@@ -60,9 +64,9 @@ Gunakan langkah yang sama untuk setiap perubahan:
 Rencana lengkap ada di ROADMAP.md dan menu **Panduan** pada situs. Nomor versi adalah target bertahap, bukan klaim bahwa semua fitur sudah tersedia.
 
 - **v0.0:** fondasi dan rancangan.
-- **v0.1–v0.2:** prototipe lokal dan fitur dasar menulis/membaca.
+- **v0.1–v0.3:** prototipe lokal, fitur menulis/membaca, dan akun uji coba tanpa email.
 - **v1.0:** stabilisasi dan pengujian.
-- **v2.0:** akun, login, dan profil.
+- **v2.0:** autentikasi akun di server Larya tanpa wajib Gmail, pemulihan akun, dan profil lintas perangkat.
 - **v3.0:** database serta sinkronisasi online.
 - **v4.0:** studio kreator lanjutan dan pengelolaan seri.
 - **v5.0:** pengalaman membaca lengkap.
