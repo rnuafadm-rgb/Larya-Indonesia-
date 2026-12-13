@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.16.0
+- Removed the `Naskah` category and the `Seri` / `Antologi` work-type choices; sequel, prequel, spin-off, and side-story relationships remain.
+- Added private/public visibility for works. New works default to private; public works appear in the public catalog. Private works are restricted to their creator in this browser.
+- Added an expanded writing workspace inside Creator Studio, with a taller mobile-friendly editor and live word/character counts that update on every edit.
+- Added a one-time browser migration, requested by the site owner, that removes legacy works whose category is `Novel` and clears their local favorites, reading progress, history, and bookmarks.
+- Existing features remain in place; the service-worker cache is bumped to v1.16.0.
+- Coin contracts and real-money withdrawals are not yet activated; they require a server-side contract ledger, owner/admin approval, identity/payment verification, and a payment provider integration.
+
+
 ## v1.15.0
 - Added a local Owner role: the first account on an existing browser is promoted once when no owner exists; the first new account is the owner on an empty browser.
 - Owner can delete any work directly from the home bookshelf, catalog cards, or work detail page without opening Creator Studio.
