@@ -43,3 +43,25 @@ Komentar, follow, laporan, unggah gambar komik, dan sinkronisasi pembaca sudah d
 - Sampul dan halaman komik belum diunggah ke object storage; kolom `cover_key` disediakan untuk integrasi R2 berikutnya.
 - Frontend publik Larya masih memakai localStorage dan belum memanggil API ini. Endpoint admin di atas adalah fondasi server, bukan kontrol global yang sudah aktif pada website.
 - Karena situs saat ini menggunakan GitHub Pages, backend tidak bisa diaktifkan hanya dengan commit kode. Diperlukan konfigurasi Cloudflare dan domain/route API yang nyata.
+
+
+## Kontrak kreator dan koin — API v1.24.0
+
+Migrasi terbaru pada `schema.sql` menambahkan `creator_contracts` dan `coin_ledger`.
+
+Endpoint:
+- `GET /api/wallet`: saldo hasil penjumlahan ledger dan 50 transaksi terakhir milik akun.
+- `GET /api/contracts`: kontrak milik akun; pemilik terverifikasi dapat melihat daftar kontrak.
+- `POST /api/contracts`: penulis mengajukan kontrak untuk karya miliknya yang sudah tersimpan di D1.
+- `PATCH /api/admin/contracts/:id`: pemilik terverifikasi menerima, menolak, atau menyelesaikan kontrak. Hadiah ditetapkan oleh pemilik saat peninjauan.
+- `POST /api/admin/coins`: pemilik terverifikasi menambah/mengurangi saldo dengan alasan tercatat.
+
+Hadiah kontrak baru masuk ke ledger ketika kontrak berstatus `accepted` kemudian diubah menjadi `completed`. Referensi ledger unik mencegah hadiah kontrak yang sama dikreditkan dua kali.
+
+### Aktivasi yang masih diperlukan
+1. Terapkan skema D1 terbaru ke database yang benar.
+2. Deploy Worker dan atur `OWNER_USERNAME`, `OWNER_SETUP_KEY`, serta `ALLOWED_ORIGIN` sebagai konfigurasi/secret Cloudflare.
+3. Integrasikan antarmuka situs ke endpoint baru; saat ini frontend masih menggunakan localStorage dan belum memanggil API ini.
+4. Jalankan pengujian integrasi, kontrol akses, dan pemulihan data sebelum penggunaan publik.
+
+Belum tersedia pencairan uang, transfer DANA, kurs koin, atau sistem pembayaran. Jangan menjanjikan nilai uang dari saldo koin. Untuk perjanjian berbayar dan akun penyedia pembayaran, perlu proses legal dan keterlibatan wali yang sah bila diperlukan.
