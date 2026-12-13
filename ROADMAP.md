@@ -23,6 +23,9 @@ Navigasi bagian, tombol sebelumnya/berikutnya, pemilih bagian, progres bacaan lo
 ## v1.2 — Draft kreator otomatis
 Draft otomatis saat mengetik, pemulihan draft per akun lokal, dan penghapusan draft. Draft menyimpan metadata, bagian, serta sampul di browser perangkat ini; belum ada sinkronisasi cloud.
 
+## v1.3 — Bookmark dan pengaturan pembaca
+Bookmark per bagian, pengaturan ukuran teks pembaca, serta backup/restore untuk preferensi dan bookmark. Semua masih lokal pada browser.
+
 ## v2.0 — Akun dan profil
 Autentikasi di server Larya sendiri tanpa kewajiban Gmail/email, pemulihan akun melalui mekanisme Larya, profil pembaca/kreator, nama pena, pengaturan privasi, kontrol sesi, serta hak akses yang jelas. Tidak menyimpan kata sandi dalam bentuk teks biasa.
 
