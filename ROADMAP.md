@@ -14,8 +14,8 @@ Penanda prolog/bab/epilog dan bagian khusus, tipe seri/sekuel/prekuel/spin-off, 
 ## v0.3 — Akun lokal untuk pengujian
 Registrasi tanpa email/Gmail, login dengan nama pengguna dan kata sandi, pengaturan nama tampilan, label peran, penggantian kata sandi, serta pembatasan edit/hapus karya berdasarkan pemilik lokal. Data tetap tersimpan di browser dan belum sinkron.
 
-## v1.0 — Rilis dasar yang stabil
-Pengujian di Android dan desktop, aksesibilitas, performa, validasi formulir, penanganan kesalahan penyimpanan, dokumentasi pengguna, kebijakan privasi, serta alur pelaporan bug.
+## v1.0 — Fondasi stabilisasi (rilis dasar)
+**Implementasi awal:** indikator koneksi, fokus keyboard yang terlihat, penanganan kegagalan penyimpanan lokal, dan validasi/sanitasi impor backup. **Belum diklaim selesai:** pengujian fisik menyeluruh di berbagai Android/desktop, audit keamanan independen, dan verifikasi aksesibilitas lengkap. Akun serta data masih lokal.
 
 ## v2.0 — Akun dan profil
 Autentikasi di server Larya sendiri tanpa kewajiban Gmail/email, pemulihan akun melalui mekanisme Larya, profil pembaca/kreator, nama pena, pengaturan privasi, kontrol sesi, serta hak akses yang jelas. Tidak menyimpan kata sandi dalam bentuk teks biasa.
