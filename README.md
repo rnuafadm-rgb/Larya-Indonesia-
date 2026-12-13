@@ -60,6 +60,11 @@ Situs dirancang responsif untuk ponsel Android dan desktop. Buka beranda, pilih 
 
 Pada v1.9.0, akun, sesi, peran, karya, draft, bookmark, tema pembaca, riwayat, dan progres bacaan masih tersimpan di browser perangkat. Akun tidak memerlukan Gmail atau email, tetapi hanya berlaku pada browser/perangkat tempat akun dibuat. Ini belum merupakan autentikasi server dan belum dapat dipakai lintas perangkat. Jangan gunakan kata sandi yang sama dengan akun penting lain.
 
+
+## Fondasi backend server (belum aktif)
+
+Repository kini juga memuat rancangan backend di [backend/worker](./backend/worker/README.md): API Cloudflare Worker, skema D1, akun username/kata sandi tanpa Gmail, sesi cookie HttpOnly, serta operasi dasar karya. **Ini baru fondasi kode, bukan layanan online yang sudah berjalan.** Frontend v1.9.0 masih menggunakan penyimpanan lokal. Untuk mengaktifkannya dibutuhkan proyek Cloudflare, database D1, konfigurasi origin/domain, deployment Worker, pengujian keamanan, dan integrasi frontend. Jangan memasukkan rahasia server ke repository.
+
 ## Batasan yang perlu diketahui
 
 **v1.9.0 belum menjadi platform multi-pengguna online.** Data karya tersimpan di penyimpanan lokal browser. Tautan khusus saat ini adalah rute ke karya pada situs, tetapi orang lain belum otomatis dapat membaca karya jika data tersebut belum tersedia di browser mereka. Karya yang dibuat di satu perangkat tidak otomatis muncul di perangkat orang lain.
