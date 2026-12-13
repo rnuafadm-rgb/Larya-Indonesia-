@@ -1,3 +1,10 @@
+## v1.30.3 — Pemisahan sesi Pemilik dari jalur Penulis
+- Saat tautan `?mode=writer` dibuka, sesi Pembaca atau Pemilik pada browser ini otomatis dikeluarkan dari sesi aktif; data akun Pemilik tidak dihapus.
+- Jalur Penulis meminta masuk atau membuat akun Penulis tersendiri. Login akun Pemilik tetap ditolak pada tautan Penulis.
+- Tautan Pemilik tetap menggunakan akun Pemilik yang sudah ada; tautan Pembaca tetap membuka katalog.
+- Memperbarui label versi dan cache PWA. Akun dan karya lokal tidak dihapus.
+- Catatan: pemisahan sesi ini berlaku di browser lokal, bukan autentikasi lintas perangkat atau otorisasi server.
+
 ## v1.29.0 — Pemisahan peran Pemilik dan Penulis
 - Menghapus promosi otomatis akun pertama menjadi Pemilik; pendaftaran baru hanya dapat memilih Pembaca atau Penulis.
 - Memperjelas bahwa Pemilik adalah akun pengelola platform yang terpisah dari akun Penulis; Penulis hanya dapat mengelola karya miliknya sendiri.
