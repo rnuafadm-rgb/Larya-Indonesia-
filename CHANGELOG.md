@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.26.0 — panduan Koin dan kontrak kreator
+- Menambahkan persyaratan memperoleh Koin melalui pengajuan kontrak kreator: akun penulis, karya orisinal dan lengkap, pemeriksaan admin, persetujuan kontrak, serta verifikasi penyelesaian.
+- Memperjelas alur pengajuan, peninjauan, pemberian Koin, dan rencana penukaran setelah fitur pembayaran resmi aktif.
+- Menyatakan secara eksplisit bahwa kurs Koin ke rupiah, minimum penarikan, biaya, jadwal pencairan, formulir DANA, dan transfer uang belum tersedia; Koin saat ini bukan uang tunai.
+- Memperbarui pengumuman dan label versi situs. Tidak menghapus karya atau data pengguna.
+
+
 ## v1.25.1 — pemeriksaan kesehatan API dan tes HTTP Worker
 - Endpoint `GET /api/health` sekarang melaporkan bahwa Worker hidup meskipun binding D1 belum dipasang, sekaligus menyatakan apakah database tersedia.
 - Menambahkan tes HTTP Worker untuk liveness, status binding database, preflight CORS, penolakan origin asing, dan respons saat D1 belum tersedia.
