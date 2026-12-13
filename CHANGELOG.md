@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.14.3
+- Added explicit account types: Reader and Writer.
+- Reader accounts can read, search, save favorites, and manage personal collections, but cannot open Creator Studio or publish works.
+- Writer accounts can publish works and edit/delete only works owned by their username.
+- Added ownership checks again at save time to block edits to another account’s work.
+- Clarified that these permissions currently operate in the local browser prototype; they are not server-enforced multi-user security.
+
+
 ## v1.14.2
 - Removed reader/writer role labels and selectors; the single owner account can publish and manage works directly.
 - Removed the reader/writer role explanation from the guide.
