@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.19.0
+- Replaced the homepage's one-book "series" tiles with relationship-derived work groups; isolated works no longer appear as a one-book group.
+- Renamed the visible library tab to "Kelompok" to distinguish relationship grouping from a publishing category.
+- The group shelf now derives its label from the earliest linked work and counts only works connected by sequel, prequel, spin-off, or side-story relationships.
+- Added a wallet/creator-contract information panel opened by the coin control. It explains the required admin approval and payout flow and explicitly marks real contracts, balances, and DANA transfers as inactive until server and payment-provider integration is completed.
+- Preserved the existing Creator Studio, expanded writing workspace, live word/character counts, private/public visibility, creator-name autofill, catalogs, reader, local library, and backup features.
+- Updated the service-worker cache namespace to v1.19.0.
+- The public site remains a local-browser prototype; the wallet panel is informational, not a live contract or payment system.
+
 ## v1.18.0
 - Replaced free-text related-work entry with a selector populated from saved works; new links store a stable related work ID rather than relying on title text matching.
 - Linked works now share a series group automatically. Linking to any work already in a group joins that existing group; connected works are grouped even when their earlier links used legacy title-based references.
