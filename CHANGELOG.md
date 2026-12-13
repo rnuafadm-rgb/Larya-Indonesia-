@@ -33,3 +33,10 @@
 - Hardened backup import with file-size limits, field sanitization, safe ID validation, and favorite-reference validation.
 - Updated PWA cache version and release documentation.
 - This remains a local-data release; server authentication, shared database, and cross-device sync are not included.
+
+
+## v1.1.0
+- Added chapter selector and previous/next reading navigation.
+- Saved the reader's last opened chapter locally and added a Continue Reading action to work cards.
+- Included reading progress in JSON backup and validated progress references on restore.
+- Kept all reading progress local to the current browser/device; no cloud sync is implied.
