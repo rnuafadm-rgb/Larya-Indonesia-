@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.28.0 — pintu masuk pembaca, penulis, dan editor
+- Menambahkan tautan langsung untuk membaca karya, mendaftar sebagai penulis, dan membuka panel Pemilik/Editor/Tester.
+- Menambahkan panel lokal untuk ringkasan jumlah karya publik dan pribadi serta pintasan pengelolaan dan pemeriksaan.
+- Memberi akun Pemilik hak menyunting karya lintas akun pada penyimpanan lokal, selain hak menghapus yang sudah ada.
+- Menambahkan pemeriksaan akses panel editor berdasarkan peran Pemilik pada browser ini.
+- Memperbarui rute `?mode=read`, `?mode=writer`, dan `?mode=editor`.
+- Menegaskan bahwa peran dan data masih lokal; otorisasi editor produksi memerlukan backend aktif. Tidak menghapus data karya.
+
+
 ## v1.27.0 — peran ganda pemilik
 - Akun Pemilik Larya kini menampilkan identitas peran Pemilik, Editor, dan Tester secara bersamaan.
 - Label peran ditampilkan pada area akun dan identitas header tanpa membuat akun terpisah.
