@@ -105,3 +105,32 @@ CREATE TABLE IF NOT EXISTS creator_drafts (
   updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS creator_drafts_owner_idx ON creator_drafts(owner_id, updated_at DESC);
+
+
+-- Creator contracts and auditable coin ledger.
+CREATE TABLE IF NOT EXISTS creator_contracts (
+  id TEXT PRIMARY KEY,
+  creator_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  work_id TEXT NOT NULL REFERENCES works(id) ON DELETE CASCADE,
+  requested_coins INTEGER NOT NULL DEFAULT 0 CHECK(requested_coins >= 0),
+  reward_coins INTEGER NOT NULL DEFAULT 0 CHECK(reward_coins >= 0),
+  terms TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','accepted','rejected','completed')),
+  reviewed_at TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS creator_contracts_creator_idx ON creator_contracts(creator_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS creator_contracts_status_idx ON creator_contracts(status, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS coin_ledger (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  amount INTEGER NOT NULL CHECK(amount <> 0),
+  reason TEXT NOT NULL,
+  reference_type TEXT NOT NULL,
+  reference_id TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE(reference_type, reference_id)
+);
+CREATE INDEX IF NOT EXISTS coin_ledger_user_created_idx ON coin_ledger(user_id, created_at DESC);
