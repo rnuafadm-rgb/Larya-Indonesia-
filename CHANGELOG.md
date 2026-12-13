@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.25.1 — pemeriksaan kesehatan API dan tes HTTP Worker
+- Endpoint `GET /api/health` sekarang melaporkan bahwa Worker hidup meskipun binding D1 belum dipasang, sekaligus menyatakan apakah database tersedia.
+- Menambahkan tes HTTP Worker untuk liveness, status binding database, preflight CORS, penolakan origin asing, dan respons saat D1 belum tersedia.
+- CI menjalankan tes Worker HTTP bersama tes skema, sintaks backend, dan sintaks JavaScript frontend.
+- Tidak mengaktifkan transaksi Koin/Kontrak secara palsu; layanan tetap memerlukan D1, deployment Worker, autentikasi server, dan integrasi frontend.
+ 
 ## v1.25.0 — Kesiapan deployment backend Koin & Kontrak
 - Mencegah lebih dari satu kontrak aktif (pending/accepted) untuk karya yang sama melalui unique partial index; API juga mengubah konflik database menjadi respons 409 yang dapat dipahami.
 - Menambahkan pengujian skema D1 berbasis SQLite untuk pembuatan tabel, batasan status, kontrak aktif, pencatatan saldo, pencegahan hadiah ganda, dan foreign-key cascade.
