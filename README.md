@@ -2,9 +2,9 @@
 
 **Larya Indonesia** adalah ruang membaca dan menerbitkan karya kreatif: novel, cerita pendek, komik, manga, manhwa, manhua, webtoon, puisi, naskah, visual novel, dan format lain.
 
-## Status — v1.16.0 (ruang menulis, karya pribadi/publik, dan pembersihan kategori Novel lama; data masih lokal)
+## Status — v1.17.0 (ruang menulis, karya pribadi/publik, dan pembersihan kategori Novel lama; data masih lokal)
 
-Fitur terbaru v1.16.0: kategori Naskah/Seri/Antologi dihapus dari pilihan; penulis dapat menyimpan karya sebagai Pribadi atau Publik; Studio Kreator memiliki ruang menulis lebih luas dengan penghitung kata dan karakter langsung. Migrasi satu kali menghapus karya kategori Novel lama beserta data lokal terkait pada browser yang membuka versi ini. Fitur penghapusan langsung dari v1.15.0 tetap tersedia. akun Pemilik lokal pada browser pertama, tombol hapus karya dari rak Buku, kartu katalog, dan halaman detail tanpa membuka Studio Kreator. Penulis tetap hanya dapat mengedit/menghapus karya sendiri. Penghapusan ikut membersihkan bab, gambar, favorit, progres, riwayat, bookmark, draf edit, dan referensi langsung yang menjadi tidak valid. Ini masih berlaku pada data browser setempat, bukan seluruh pengguna internet.
+Fitur terbaru v1.17.0: karya yang dihubungkan sebagai sekuel, prekuel, spin-off, atau cerita sampingan otomatis dikelompokkan ke seri karya asalnya; nama seri bisa diwariskan dari karya yang dihubungkan. Fitur v1.16.0 tetap tersedia. kategori Naskah/Seri/Antologi dihapus dari pilihan; penulis dapat menyimpan karya sebagai Pribadi atau Publik; Studio Kreator memiliki ruang menulis lebih luas dengan penghitung kata dan karakter langsung. Migrasi satu kali menghapus karya kategori Novel lama beserta data lokal terkait pada browser yang membuka versi ini. Fitur penghapusan langsung dari v1.15.0 tetap tersedia. akun Pemilik lokal pada browser pertama, tombol hapus karya dari rak Buku, kartu katalog, dan halaman detail tanpa membuka Studio Kreator. Penulis tetap hanya dapat mengedit/menghapus karya sendiri. Penghapusan ikut membersihkan bab, gambar, favorit, progres, riwayat, bookmark, draf edit, dan referensi langsung yang menjadi tidak valid. Ini masih berlaku pada data browser setempat, bukan seluruh pengguna internet.
 
 Fitur yang sudah tersedia pada prototipe:
 - Katalog lokal, pencarian, dan filter kategori.
