@@ -1,0 +1,60 @@
+# Roadmap Larya Indonesia
+
+Dokumen ini adalah target pengembangan bertahap. **Tahap yang masih berstatus rencana bukan fitur yang sudah aktif.**
+
+## v0.0 — Fondasi
+Menetapkan nama Larya Indonesia, tujuan platform, cakupan format karya, arsitektur awal, prinsip privasi, dan pedoman desain.
+
+## v0.1 — Prototipe yang bisa dicoba
+Situs responsif, katalog lokal, editor karya, sampul, banyak bab, pencarian, filter, favorit, backup dan pemulihan JSON, PWA dasar. Data masih tersimpan di browser perangkat.
+
+## v1.0 — Rilis dasar yang stabil
+Pengujian di Android dan desktop, aksesibilitas, performa, validasi formulir, penanganan kesalahan penyimpanan, dokumentasi pengguna, kebijakan privasi, serta alur pelaporan bug.
+
+## v2.0 — Akun dan profil
+Registrasi dan login yang aman, pemulihan akun, profil pembaca/kreator, nama pena, pengaturan privasi, kontrol sesi, serta hak akses yang jelas. Tidak menyimpan kata sandi dalam bentuk teks biasa.
+
+## v3.0 — Database dan sinkronisasi
+Penyimpanan online, sinkronisasi lintas perangkat, penyimpanan sampul/berkas, backup server, pemulihan data, dan kebijakan retensi. Perlu pembatasan ukuran unggahan dan perlindungan spam.
+
+## v4.0 — Studio kreator
+Draft, autosave, pengelolaan bab, pratinjau sebelum terbit, revisi, metadata, tag, jadwal publikasi, status publik/pribadi, dan pengelolaan seri.
+
+## v5.0 — Pengalaman membaca
+Daftar lanjut membaca, riwayat, bookmark per bab, pengaturan ukuran teks/tema, navigasi bab, rating yang terukur, dan pengalaman membaca yang ringan.
+
+## v6.0 — Komik, manga, dan webtoon
+Unggah halaman gambar, susun urutan halaman, pembaca vertikal/panel, zoom, pemuatan gambar bertahap, kompresi, dan pengelolaan kualitas gambar.
+
+## v7.0 — Komunitas dan moderasi
+Komentar, balasan, reaksi, mengikuti kreator, notifikasi, laporan konten, pemblokiran, moderasi, panduan komunitas, dan proses banding.
+
+## v8.0 — Pencarian dan penemuan
+Pencarian lanjutan, kategori dan tag fleksibel, daftar pilihan editor, rekomendasi yang transparan, filter konten, dan alat untuk menemukan kreator/karya baru.
+
+## v9.0 — Ekosistem kreator
+Statistik pembaca, dasbor performa karya, kolaborasi, dukungan kreator, opsi monetisasi yang sesuai aturan, transparansi biaya, dan pelaporan yang jelas.
+
+## v10.0 — Platform matang
+Arsitektur yang dapat berkembang, keamanan dan privasi yang diaudit, backup dan pemulihan teruji, aksesibilitas, moderasi berkelanjutan, dokumentasi, API terkontrol, pengujian beban, serta kesiapan operasional jangka panjang.
+
+---
+
+## Proses untuk setiap penambahan fitur
+
+1. **Usulan:** tulis kebutuhan dan masalah yang diselesaikan.
+2. **Rancangan:** tentukan pengguna, alur, tampilan, data, dan izin akses.
+3. **Implementasi:** ubah kode tanpa merusak fitur lama.
+4. **Pengujian:** uji Android, desktop, input yang salah, kondisi offline, dan penyimpanan.
+5. **Catatan rilis:** tulis versi, perubahan, perbaikan, dan batasan.
+6. **Penerbitan:** gabungkan perubahan ke branch utama; workflow membangun situs.
+7. **Verifikasi:** buka situs publik dan pastikan perubahan benar-benar tampil.
+
+## Aturan penomoran versi
+
+- **0.x:** prototipe dan uji coba; fitur dapat berubah.
+- **1.x:** rilis dasar stabil.
+- **2.x–9.x:** penambahan kemampuan besar sesuai roadmap.
+- **10.0:** sasaran kematangan platform, bukan janji bahwa seluruh fitur selesai sekaligus.
+
+Roadmap dapat berubah berdasarkan hasil uji coba, keamanan, kapasitas, dan kebutuhan pembaca/kreator.
