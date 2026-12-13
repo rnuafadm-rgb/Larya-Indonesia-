@@ -127,3 +127,9 @@
 - Made series and related-work fields conditional on the selected work type; standalone works no longer show or save unnecessary relationship metadata.
 - Updated Creator Studio guidance and the reader label for related works.
 - Refreshed the service-worker cache namespace for this release.
+
+## v1.14.0
+- Category-aware publishing editor: novels, short stories, poetry and scripts use text; comics, manga, manhwa, manhua and webtoons use image pages; visual novels can combine text and images.
+- Image pages support multiple uploads per section, previews, removal, reading display, draft recovery, editing and backup import.
+- Changing category switches the editor without silently deleting existing text or image content.
+- Series membership remains creator-selected through the work type; standalone works do not require series metadata.
