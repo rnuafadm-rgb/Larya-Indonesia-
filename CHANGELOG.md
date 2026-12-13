@@ -66,3 +66,8 @@
 ## v1.6.0
 - Added related-work navigation in the reader using matching series names, explicitly referenced titles, and reverse references.
 - Related works open directly in the local reader; cross-device sharing still requires online storage.
+
+## v1.7.0
+- Added a creator-name filter to the catalog, populated from locally available work metadata.
+- Filter options update with the local catalog and can be cleared with other search filters.
+- This is local creator discovery, not a public creator profile or cross-device account service.
