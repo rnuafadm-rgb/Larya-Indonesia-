@@ -16,7 +16,7 @@ function corsHeaders(request, env) {
   return {
     "access-control-allow-origin": origin,
     "access-control-allow-credentials": "true",
-    "access-control-allow-methods": "GET,POST,PUT,DELETE,OPTIONS",
+    "access-control-allow-methods": "GET,POST,PUT,PATCH,DELETE,OPTIONS",
     "access-control-allow-headers": "Content-Type",
     "vary": "Origin"
   };
@@ -237,11 +237,16 @@ async function handle(request, env) {
     if (status === "completed" && contract.status !== "accepted") return json({ error: "Kontrak harus diterima sebelum diselesaikan." }, 409);
     const reward = data.rewardCoins === undefined ? Number(contract.reward_coins || 0) : Number(data.rewardCoins);
     if (!Number.isSafeInteger(reward) || reward < 0 || reward > 1000000000) return json({ error: "Nilai hadiah koin tidak valid." }, 400);
-    await env.DB.prepare("UPDATE creator_contracts SET status=?1,reward_coins=?2,reviewed_at=datetime('now'),updated_at=datetime('now') WHERE id=?3")
-      .bind(status, reward, id).run();
+    const updateContract = env.DB.prepare("UPDATE creator_contracts SET status=?1,reward_coins=?2,reviewed_at=datetime('now'),updated_at=datetime('now') WHERE id=?3")
+      .bind(status, reward, id);
     if (status === "completed" && reward > 0) {
-      await env.DB.prepare("INSERT OR IGNORE INTO coin_ledger(id,user_id,amount,reason,reference_type,reference_id) VALUES(?1,?2,?3,?4,'contract',?5)")
-        .bind(crypto.randomUUID(), contract.creator_id, reward, "Hadiah kontrak karya selesai", id).run();
+      // D1 batch is transactional: contract completion and its reward ledger entry
+      // either commit together or neither is committed.
+      const creditReward = env.DB.prepare("INSERT OR IGNORE INTO coin_ledger(id,user_id,amount,reason,reference_type,reference_id) VALUES(?1,?2,?3,?4,'contract',?5)")
+        .bind(crypto.randomUUID(), contract.creator_id, reward, "Hadiah kontrak karya selesai", id);
+      await env.DB.batch([updateContract, creditReward]);
+    } else {
+      await updateContract.run();
     }
     return json({ ok: true, id, status, rewardCoins: reward });
   }
