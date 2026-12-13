@@ -44,7 +44,8 @@ Tombol naik/turun untuk mengatur urutan bagian karya di Studio; perubahan tersim
 ## v1.9 — Riwayat membaca lokal
 Riwayat hingga 30 karya terakhir, posisi bagian terakhir, waktu membaca, tombol lanjutkan, dan backup/restore.
 
-## v2.0 — Akun dan profil
+## v2.0 — Akun dan profil (fondasi backend tersedia; belum rilis)
+Fondasi API Worker dan skema D1 tersedia di `backend/worker/`. **Belum dianggap selesai:** database produksi belum dibuat, Worker belum diterbitkan, perlindungan abuse/rate limit dan pemulihan akun belum tuntas, frontend belum terhubung, dan pengujian lintas perangkat belum dilakukan. Akun server baru dapat dinyatakan aktif setelah seluruh pemeriksaan ini lulus.
 Autentikasi di server Larya sendiri tanpa kewajiban Gmail/email, pemulihan akun melalui mekanisme Larya, profil pembaca/kreator, nama pena, pengaturan privasi, kontrol sesi, serta hak akses yang jelas. Tidak menyimpan kata sandi dalam bentuk teks biasa.
 
 ## v3.0 — Database dan sinkronisasi
