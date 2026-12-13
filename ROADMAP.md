@@ -20,6 +20,9 @@ Registrasi tanpa email/Gmail, login dengan nama pengguna dan kata sandi, pengatu
 ## v1.1 — Progres membaca lokal
 Navigasi bagian, tombol sebelumnya/berikutnya, pemilih bagian, progres bacaan lokal, tombol lanjutkan membaca, serta ekspor/impor progres melalui backup. Belum ada sinkronisasi lintas perangkat.
 
+## v1.2 — Draft kreator otomatis
+Draft otomatis saat mengetik, pemulihan draft per akun lokal, dan penghapusan draft. Draft menyimpan metadata, bagian, serta sampul di browser perangkat ini; belum ada sinkronisasi cloud.
+
 ## v2.0 — Akun dan profil
 Autentikasi di server Larya sendiri tanpa kewajiban Gmail/email, pemulihan akun melalui mekanisme Larya, profil pembaca/kreator, nama pena, pengaturan privasi, kontrol sesi, serta hak akses yang jelas. Tidak menyimpan kata sandi dalam bentuk teks biasa.
 
