@@ -212,6 +212,7 @@ async function handle(request, env) {
     if (!row) return json({ error: "Karya tidak ditemukan." }, 404);
     if (method === "DELETE") {
       if (row.owner_id !== user.id && !isConfiguredOwner(user, env)) return json({ error: "Kamu tidak memiliki izin untuk menghapus karya ini." }, 403);
+      await env.DB.prepare("UPDATE works SET related_work='',work_type=CASE WHEN series_name<>'' THEN 'Seri' ELSE 'Mandiri' END,updated_at=datetime('now') WHERE related_work=?1 AND work_type IN ('Sekuel','Prekuel','Spin-off','Cerita sampingan')").bind(row.title).run();
       await env.DB.prepare("DELETE FROM works WHERE id=?1").bind(id).run();
       return json({ ok: true });
     }
