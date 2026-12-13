@@ -7,6 +7,14 @@
 
 # Changelog
 
+## v1.30.0 — Ruang Penulis dan Panel Pemilik dipisahkan
+- Panel Pemilik kini hanya dapat membaca/meninjau karya, memberi nilai bintang 1–5, dan menghapus karya.
+- Hak edit Pemilik dicabut pada pemeriksaan tombol, akses Studio Kreator, dan penyimpanan naskah.
+- Penulis mendapat dasbor berbeda melalui `?mode=writer`, berisi statistik dan daftar karya miliknya serta akses membuat, mengedit, dan menghapus karya sendiri.
+- `?mode=editor` menjadi Panel Pemilik untuk penilaian dan moderasi, bukan editor naskah.
+- Penilaian disimpan lokal per karya. Akun dan karya tetap browser-lokal; ini belum merupakan otorisasi server atau publikasi lintas perangkat.
+
+
 ## v1.28.0 — pintu masuk pembaca, penulis, dan editor
 - Menambahkan tautan langsung untuk membaca karya, mendaftar sebagai penulis, dan membuka panel Pemilik/Editor/Tester.
 - Menambahkan panel lokal untuk ringkasan jumlah karya publik dan pribadi serta pintasan pengelolaan dan pemeriksaan.
