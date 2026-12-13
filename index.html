@@ -570,7 +570,7 @@ function setHomeMode(mode){
  try{localStorage.setItem('larya_home_mode',books?'books':'series')}catch(e){}
 }
 function openHomeCategory(value){go('catalog');document.getElementById('filter').value=value;renderCatalog()}
-function openSeriesFrom(button){const value=button?.dataset?.series||'';go('catalog');document.getElementById('search').value='';renderCatalog();const matches=works.filter(w=>String(w.seriesName||'').trim().toLocaleLowerCase('id')===value.trim().toLocaleLowerCase('id'));document.getElementById('catalogGrid').innerHTML=matches.map(card).join('');document.getElementById('catalogEmpty').classList.toggle('hidden',matches.length>0);}
+function openSeriesFrom(button){const value=button?.dataset?.series||'';go('catalog');document.getElementById('search').value='';renderCatalog();const matches=works.filter(w=>(w.visibility!=='private'||w.ownerUsername===currentUser)&&String(w.seriesName||'').trim().toLocaleLowerCase('id')===value.trim().toLocaleLowerCase('id'));document.getElementById('catalogGrid').innerHTML=matches.map(card).join('');document.getElementById('catalogEmpty').classList.toggle('hidden',matches.length>0);}
 function bookShelfCard(w){
  const cover=w.cover?'<img src="'+w.cover+'" alt="Sampul '+esc(w.title)+'">':'<div class="shelfFallback"><small>'+esc(w.category||'KARYA')+'</small><strong>'+esc(w.title)+'</strong><span>'+esc(w.author||'Larya Indonesia')+'</span></div>';
  const manage=canDeleteWork(w)?'<div class="shelfManage"><button class="danger shelfDelete" type="button" onclick="event.stopPropagation();deleteWork(\''+w.id+'\')">Hapus karya</button></div>':'';
@@ -591,7 +591,7 @@ function renderHome(){
  if(grid)grid.innerHTML=all.map(bookShelfCard).join('');
  if(empty)empty.classList.toggle('hidden',all.length>0);
  const groupsMap=new Map();
- works.filter(w=>String(w.seriesName||'').trim()).forEach(w=>{const name=String(w.seriesName).trim();if(!groupsMap.has(name))groupsMap.set(name,[]);groupsMap.get(name).push(w)});
+ works.filter(w=>(w.visibility!=='private'||w.ownerUsername===currentUser)&&String(w.seriesName||'').trim()).forEach(w=>{const name=String(w.seriesName).trim();if(!groupsMap.has(name))groupsMap.set(name,[]);groupsMap.get(name).push(w)});
  const groups=[...groupsMap.entries()].map(([name,items])=>({name,items:items.sort((a,b)=>String(a.createdAt||'').localeCompare(String(b.createdAt||'')))}));
  const sg=document.getElementById('homeSeriesGrid'),se=document.getElementById('homeSeriesEmpty');
  if(sg)sg.innerHTML=groups.map(({name,items})=>{
