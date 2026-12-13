@@ -122,6 +122,8 @@ CREATE TABLE IF NOT EXISTS creator_contracts (
 );
 CREATE INDEX IF NOT EXISTS creator_contracts_creator_idx ON creator_contracts(creator_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS creator_contracts_status_idx ON creator_contracts(status, created_at DESC);
+-- Only one pending/accepted contract may exist for a work, including concurrent submissions.
+CREATE UNIQUE INDEX IF NOT EXISTS creator_contracts_one_open_per_work_idx ON creator_contracts(work_id) WHERE status IN ('pending','accepted');
 
 CREATE TABLE IF NOT EXISTS coin_ledger (
   id TEXT PRIMARY KEY,
