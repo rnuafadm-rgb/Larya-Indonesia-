@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.14.1
+- Simplified the work relationship label from “Bagian dari seri” to “Seri”.
+- Simplified account role choices to “Pembaca” and “Penulis”; existing saved role values remain compatible.
+
+
 ## v0.1.1
 - Added app icon and PWA manifest icon metadata.
 - Refreshed offline cache strategy and cache version.
