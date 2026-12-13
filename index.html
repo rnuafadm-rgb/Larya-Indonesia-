@@ -575,6 +575,15 @@ function bookShelfCard(w){
  const manage=canDeleteWork(w)?'<div class="shelfManage"><button class="danger shelfDelete" type="button" onclick="event.stopPropagation();deleteWork(\''+w.id+'\')">Hapus karya</button></div>':'';
  return '<article class="shelfItem"><button class="shelfBook" type="button" onclick="openWorkDetail(\''+w.id+'\')" aria-label="Buka '+esc(w.title)+'">'+cover+'</button>'+manage+'</article>';
 }
+function migrateLinkedWorkGroups(){
+ const byTitle=new Map();
+ works.forEach(w=>{const key=String(w.title||'').trim().toLocaleLowerCase('id');if(key){if(!byTitle.has(key))byTitle.set(key,[]);byTitle.get(key).push(w)}});
+ const edges=new Map(works.map(w=>[w.id,new Set()]));
+ works.forEach(w=>{let target=w.relatedWorkId?works.find(x=>x.id===w.relatedWorkId&&x.id!==w.id):null;if(!target&&w.relatedWork){const matches=byTitle.get(String(w.relatedWork).trim().toLocaleLowerCase('id'))||[];target=matches.find(x=>x.id!==w.id)||null;if(target)w.relatedWorkId=target.id}if(target){edges.get(w.id)?.add(target.id);edges.get(target.id)?.add(w.id)}});
+ const visited=new Set();
+ works.forEach(start=>{if(visited.has(start.id))return;const stack=[start.id],group=[];visited.add(start.id);while(stack.length){const id=stack.pop(),item=works.find(w=>w.id===id);if(item)group.push(item);for(const next of edges.get(id)||[])if(!visited.has(next)){visited.add(next);stack.push(next)}}if(group.length<2)return;const label=group.map(w=>String(w.seriesName||'').trim()).find(Boolean)||String([...group].sort((a,b)=>String(a.createdAt||'').localeCompare(String(b.createdAt||'')))[0].title||'Seri terkait');group.forEach(w=>{w.seriesName=label})});
+}
+migrateLinkedWorkGroups();
 function renderHome(){
  const all=works.filter(w=>w.visibility!=='private'||w.ownerUsername===currentUser).sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
  const grid=document.getElementById('homeLatestGrid'),empty=document.getElementById('homeLatestEmpty');
