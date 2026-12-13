@@ -218,8 +218,16 @@ async function handle(request, env) {
     const pending = await env.DB.prepare("SELECT id FROM creator_contracts WHERE work_id=?1 AND status IN ('pending','accepted') LIMIT 1").bind(workId).first();
     if (pending) return json({ error: "Karya ini sudah memiliki kontrak yang masih berjalan." }, 409);
     const id = crypto.randomUUID();
-    await env.DB.prepare("INSERT INTO creator_contracts(id,creator_id,work_id,requested_coins,terms,status) VALUES(?1,?2,?3,?4,?5,'pending')")
-      .bind(id, user.id, workId, requestedCoins, terms).run();
+    try {
+      await env.DB.prepare("INSERT INTO creator_contracts(id,creator_id,work_id,requested_coins,terms,status) VALUES(?1,?2,?3,?4,?5,'pending')")
+        .bind(id, user.id, workId, requestedCoins, terms).run();
+    } catch (error) {
+      // A partial unique index also protects against two simultaneous submissions.
+      if (/unique constraint failed|constraint failed/i.test(String(error?.message || error))) {
+        return json({ error: "Karya ini sudah memiliki kontrak yang masih berjalan." }, 409);
+      }
+      throw error;
+    }
     return json({ ok: true, id, status: "pending" }, 201);
   }
 
