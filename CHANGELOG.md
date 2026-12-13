@@ -40,3 +40,9 @@
 - Saved the reader's last opened chapter locally and added a Continue Reading action to work cards.
 - Included reading progress in JSON backup and validated progress references on restore.
 - Kept all reading progress local to the current browser/device; no cloud sync is implied.
+
+## v1.2.0
+- Added automatic local creator-draft saving while editing a work.
+- Added per-local-account draft restore and discard controls.
+- Draft includes metadata, chapters, and selected cover image; it remains in the current browser/device.
+- No cloud draft sync or online publishing is implied.
