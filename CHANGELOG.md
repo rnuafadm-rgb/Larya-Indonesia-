@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.22.0
+- Added optional series assignment for standalone works: creators can leave a work independent, add it to an existing series, or create a new series.
+- Supports multiple independently named series, each containing any number of works.
+- Relationship-based sequels, prequels, spin-offs, and side stories continue inheriting the series from their linked work without requiring a series name entry.
+- Series shelves now group works by the assigned/inherited series name; individual works not assigned to a series remain separate.
+- Editing a work restores its series assignment, and series options refresh after reset/new publishing.
+- Private works are hidden from public series shelves and series detail listings.
+- Updated service-worker cache namespace to v1.22.0.
+- Existing browser-local storage model remains unchanged; no central database migration was performed.
+
 ## v1.21.0
 - Sequel, prequel, spin-off, and side-story publishing no longer asks creators to enter a series name; selecting an already-linked work is sufficient.
 - New related works inherit the series title from the original/root work in the relationship chain, including third and later sequels.
