@@ -62,3 +62,7 @@
 ## v1.5.0
 - Added dark, light, and sepia reader themes for the reading text area.
 - Persisted reader theme locally and included it in backup export/import with safe validation and rollback.
+
+## v1.6.0
+- Added related-work navigation in the reader using matching series names, explicitly referenced titles, and reverse references.
+- Related works open directly in the local reader; cross-device sharing still requires online storage.
