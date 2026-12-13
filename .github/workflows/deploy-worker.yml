@@ -1,0 +1,77 @@
+name: Deploy Larya API (Cloudflare Worker)
+on:
+  workflow_dispatch:
+    inputs:
+      apply_schema:
+        description: Apply the D1 schema before deploying the Worker
+        required: true
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  deploy-worker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Validate deployment secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          D1_DATABASE_ID: ${{ secrets.D1_DATABASE_ID }}
+          OWNER_USERNAME: ${{ secrets.OWNER_USERNAME }}
+          OWNER_SETUP_KEY: ${{ secrets.OWNER_SETUP_KEY }}
+          ALLOWED_ORIGIN: ${{ secrets.ALLOWED_ORIGIN }}
+        run: |
+          python - <<'PY'
+          import os, sys
+          required = ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID", "D1_DATABASE_ID", "OWNER_USERNAME", "OWNER_SETUP_KEY", "ALLOWED_ORIGIN"]
+          missing = [name for name in required if not os.environ.get(name, "").strip()]
+          if missing:
+              print("Missing GitHub Actions secrets: " + ", ".join(missing))
+              sys.exit(1)
+          print("All required deployment secrets are present.")
+          PY
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prepare deployment configuration
+        working-directory: backend/worker
+        env:
+          D1_DATABASE_ID: ${{ secrets.D1_DATABASE_ID }}
+          ALLOWED_ORIGIN: ${{ secrets.ALLOWED_ORIGIN }}
+        run: |
+          python - <<'PY'
+          import os, pathlib
+          source = pathlib.Path("wrangler.toml").read_text(encoding="utf-8")
+          source = source.replace("REPLACE_WITH_D1_DATABASE_ID", os.environ["D1_DATABASE_ID"])
+          source = source.replace("https://rnuafadm-rgb.github.io", os.environ["ALLOWED_ORIGIN"])
+          if "REPLACE_WITH_D1_DATABASE_ID" in source:
+              raise SystemExit("D1 database ID was not substituted.")
+          pathlib.Path("wrangler.deploy.toml").write_text(source, encoding="utf-8")
+          PY
+      - name: Apply D1 schema
+        if: ${{ inputs.apply_schema }}
+        working-directory: backend/worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 d1 execute larya-indonesia --remote --file=./schema.sql --config=./wrangler.deploy.toml
+      - name: Set verified owner secrets
+        working-directory: backend/worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          OWNER_USERNAME: ${{ secrets.OWNER_USERNAME }}
+          OWNER_SETUP_KEY: ${{ secrets.OWNER_SETUP_KEY }}
+        run: |
+          printf '%s' "$OWNER_USERNAME" | npx --yes wrangler@4 secret put OWNER_USERNAME --config=./wrangler.deploy.toml
+          printf '%s' "$OWNER_SETUP_KEY" | npx --yes wrangler@4 secret put OWNER_SETUP_KEY --config=./wrangler.deploy.toml
+      - name: Deploy Worker
+        working-directory: backend/worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 deploy --config=./wrangler.deploy.toml
