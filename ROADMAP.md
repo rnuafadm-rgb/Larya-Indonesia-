@@ -8,6 +8,9 @@ Menetapkan nama Larya Indonesia, tujuan platform, cakupan format karya, arsitekt
 ## v0.1 — Prototipe yang bisa dicoba
 Situs responsif, katalog lokal, editor karya, sampul, banyak bab, pencarian, filter, favorit, backup dan pemulihan JSON, PWA dasar. Data masih tersimpan di browser perangkat.
 
+## v0.2 — Metadata karya dan identitas lokal
+Penanda prolog/bab/epilog dan bagian khusus, tipe seri/sekuel/prekuel/spin-off, label peran lokal pembaca/penulis, serta tautan baca per karya. Semua masih lokal sampai database online tersedia.
+
 ## v1.0 — Rilis dasar yang stabil
 Pengujian di Android dan desktop, aksesibilitas, performa, validasi formulir, penanganan kesalahan penyimpanan, dokumentasi pengguna, kebijakan privasi, serta alur pelaporan bug.
 
