@@ -539,7 +539,7 @@ function renderHome(){
  const sg=document.getElementById('homeSeriesGrid'),se=document.getElementById('homeSeriesEmpty');
  if(sg)sg.innerHTML=[...groups.entries()].map(([name,items])=>{
   const spines=items.slice(0,6).map(w=>'<button class="seriesSpine" type="button" onclick="openWorkDetail(\''+w.id+'\')" aria-label="Buka '+esc(w.title)+'"><span>'+esc(w.title)+'</span></button>').join('');
-  return '<article class="seriesCase"><div class="seriesBooks">'+spines+'</div><button class="seriesBase" type="button" data-series="'+esc(name)+'" onclick="openSeriesFrom(this)"<span class="seriesDot">●</span><strong>'+esc(name)+'</strong><span class="seriesCount">'+items.length+' Buku</span><b>›</b></button></article>';
+  return '<article class="seriesCase"><div class="seriesBooks">'+spines+'</div><button class="seriesBase" type="button" data-series="'+esc(name)+'" onclick="openSeriesFrom(this)"><span class="seriesDot">●</span><strong>'+esc(name)+'</strong><span class="seriesCount">'+items.length+' Buku</span><b>›</b></button></article>';
  }).join('');
  if(se)se.classList.toggle('hidden',groups.size>0);
 }
