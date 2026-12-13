@@ -2,7 +2,7 @@
 
 **Larya Indonesia** adalah ruang membaca dan menerbitkan karya kreatif: novel, cerita pendek, komik, manga, manhwa, manhua, webtoon, puisi, naskah, visual novel, dan format lain.
 
-## Status — v1.11.0 (tampilan rak buku, data masih lokal)
+## Status — v1.12.0 (tata letak rak buku dan detail karya, data masih lokal)
 
 Fitur yang sudah tersedia pada prototipe:
 - Katalog lokal, pencarian, dan filter kategori.
@@ -15,7 +15,7 @@ Fitur yang sudah tersedia pada prototipe:
 - Kata sandi tidak disimpan sebagai teks biasa; prototipe memakai PBKDF2 melalui Web Crypto API.
 - Karya baru memiliki pemilik akun lokal; hanya akun pembuat yang dapat mengedit atau menghapusnya.
 - Profil lokal dengan label **Pembaca • juga Penulis**, **Penulis • juga Pembaca**, atau **Pembaca**.
-- Tautan khusus per karya untuk membuka halaman bacanya.
+- Tautan khusus per karya untuk membuka halaman detail karya.
 - PWA dasar dan cache offline.
 - Indikator status koneksi online/offline.
 - Penanganan kegagalan penyimpanan lokal agar aplikasi memberi pesan yang jelas.
@@ -36,6 +36,10 @@ Fitur yang sudah tersedia pada prototipe:
 - Urutkan bab/bagian di Studio dengan tombol naik dan turun; perubahan ikut tersimpan dalam draft otomatis.
 - Riwayat 30 karya terakhir dibaca, termasuk bagian terakhir dan waktu membaca.
 - Riwayat baca ikut dalam backup dan dapat dipulihkan.
+- Beranda dengan header akun ringkas, saldo koin informatif, pengaturan tema, tab **Buku / Seri**, dan grid sampul buku.
+- Tampilan **Seri** berupa rak dengan punggung buku, judul seri, dan jumlah karya.
+- Halaman detail karya dengan sampul, nama kreator, genre, jumlah bab, statistik lokal, tombol lanjut baca, sinopsis, galeri nama karakter, dan daftar bab.
+- Studio Kreator menerima daftar nama karakter opsional; data tersebut ikut disimpan dalam draft lokal dan backup.
 
 ## Buka dan gunakan
 
@@ -61,9 +65,13 @@ Situs dirancang responsif untuk ponsel Android dan desktop. Buka beranda, pilih 
 Pada v1.9.0, akun, sesi, peran, karya, draft, bookmark, tema pembaca, riwayat, dan progres bacaan masih tersimpan di browser perangkat. Akun tidak memerlukan Gmail atau email, tetapi hanya berlaku pada browser/perangkat tempat akun dibuat. Ini belum merupakan autentikasi server dan belum dapat dipakai lintas perangkat. Jangan gunakan kata sandi yang sama dengan akun penting lain.
 
 
-## Tampilan v1.11.0
+## Tampilan v1.12.0
 
-Beranda kini memakai struktur rak buku: panel sambutan ringkas, kategori horizontal, daftar buku terbaru, dan kumpulan seri. Header menyediakan navigasi ringkas, akses akun, status koneksi, serta tombol tema terang/gelap. Daftar buku dan seri di beranda diambil dari data lokal yang sudah ada.
+Beranda mengikuti urutan visual referensi rak buku: header identitas di bagian atas, dompet koin informatif, tombol tema, switch **Buku / Seri** di tengah, lalu grid sampul buku. Tab Seri menyusun karya dalam rak dengan punggung buku, nama seri, dan jumlah buku.
+
+Setiap sampul membuka halaman detail dengan susunan: kartu sampul dan informasi karya, tombol **Lanjutkan Baca**, sinopsis, baris kreator, galeri karakter, kemudian daftar bab. Pengunjung juga dapat membuka pengumuman melalui menu. Fitur Studio Kreator, Jelajahi, akun lokal, koleksi, riwayat, tema pembaca, pencarian, filter, dan backup tetap tersedia di menu.
+
+Tampilan ini mengikuti posisi dan urutan pada screenshot referensi yang diberikan. Detail ukuran dan pembungkusan elemen menyesuaikan lebar layar. Saldo koin hanya elemen informasi; top-up dan pembayaran belum aktif.
 
 ## Fondasi backend server (belum aktif)
 
