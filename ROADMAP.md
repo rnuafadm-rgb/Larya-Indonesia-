@@ -38,6 +38,9 @@ Pembaca dapat membuka karya lain dalam seri atau relasi cerita yang cocok dari h
 ## v1.7 — Penemuan kreator lokal
 Filter katalog berdasarkan nama pena/kreator. Fitur ini menelusuri metadata yang ada di browser, bukan profil publik online.
 
+## v1.8 — Pengelolaan urutan bab
+Tombol naik/turun untuk mengatur urutan bagian karya di Studio; perubahan tersimpan dalam draft otomatis.
+
 ## v2.0 — Akun dan profil
 Autentikasi di server Larya sendiri tanpa kewajiban Gmail/email, pemulihan akun melalui mekanisme Larya, profil pembaca/kreator, nama pena, pengaturan privasi, kontrol sesi, serta hak akses yang jelas. Tidak menyimpan kata sandi dalam bentuk teks biasa.
 
