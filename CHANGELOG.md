@@ -25,3 +25,11 @@
 - Added salted PBKDF2 password verification through the browser Web Crypto API; this remains a local prototype, not production authentication.
 - Added per-account ownership checks for editing and deleting newly created works.
 - Documented local-only account and data limitations.
+
+
+## v1.0.0
+- Added an online/offline connection indicator and clearer focus states for keyboard accessibility.
+- Added safer local-storage write handling and explicit storage-capacity error messages.
+- Hardened backup import with file-size limits, field sanitization, safe ID validation, and favorite-reference validation.
+- Updated PWA cache version and release documentation.
+- This remains a local-data release; server authentication, shared database, and cross-device sync are not included.
