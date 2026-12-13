@@ -2,7 +2,7 @@
 
 **Larya Indonesia** adalah ruang membaca dan menerbitkan karya kreatif: novel, cerita pendek, komik, manga, manhwa, manhua, webtoon, puisi, naskah, visual novel, dan format lain.
 
-## Status — v1.2.0 (draft kreator otomatis, data masih lokal)
+## Status — v1.3.0 (bookmark dan pengaturan pembaca, data masih lokal)
 
 Fitur yang sudah tersedia pada prototipe:
 - Katalog lokal, pencarian, dan filter kategori.
@@ -24,6 +24,8 @@ Fitur yang sudah tersedia pada prototipe:
 - Progres bacaan tersimpan lokal dan tombol lanjutkan membaca dari katalog.
 - Backup mencakup progres bacaan.
 - Draft karya otomatis disimpan saat mengetik, dipisahkan per akun lokal, dan dapat dipulihkan atau dihapus.
+- Bookmark per bagian dan kontrol ukuran teks pembaca (14–24 px).
+- Backup mencakup bookmark bagian dan preferensi ukuran teks.
 
 ## Buka dan gunakan
 
@@ -46,11 +48,11 @@ Situs dirancang responsif untuk ponsel Android dan desktop. Buka beranda, pilih 
 - **Penulis • juga Pembaca:** fokus utama menulis, dan juga dapat membaca.
 - **Pembaca:** label pembaca saja; tidak menampilkan embel-embel penulis.
 
-Pada v1.2.0, akun, sesi, peran, karya, draft, dan progres bacaan masih tersimpan di browser perangkat. Akun tidak memerlukan Gmail atau email, tetapi hanya berlaku pada browser/perangkat tempat akun dibuat. Ini belum merupakan autentikasi server dan belum dapat dipakai lintas perangkat. Jangan gunakan kata sandi yang sama dengan akun penting lain.
+Pada v1.3.0, akun, sesi, peran, karya, draft, bookmark, dan progres bacaan masih tersimpan di browser perangkat. Akun tidak memerlukan Gmail atau email, tetapi hanya berlaku pada browser/perangkat tempat akun dibuat. Ini belum merupakan autentikasi server dan belum dapat dipakai lintas perangkat. Jangan gunakan kata sandi yang sama dengan akun penting lain.
 
 ## Batasan yang perlu diketahui
 
-**v1.2.0 belum menjadi platform multi-pengguna online.** Data karya tersimpan di penyimpanan lokal browser. Tautan khusus saat ini adalah rute ke karya pada situs, tetapi orang lain belum otomatis dapat membaca karya jika data tersebut belum tersedia di browser mereka. Karya yang dibuat di satu perangkat tidak otomatis muncul di perangkat orang lain.
+**v1.3.0 belum menjadi platform multi-pengguna online.** Data karya tersimpan di penyimpanan lokal browser. Tautan khusus saat ini adalah rute ke karya pada situs, tetapi orang lain belum otomatis dapat membaca karya jika data tersebut belum tersedia di browser mereka. Karya yang dibuat di satu perangkat tidak otomatis muncul di perangkat orang lain.
 
 Database online, sinkronisasi, profil publik, komentar, komunitas, unggah gambar komik ke server, moderasi, dan monetisasi belum aktif. Akun lokal tidak dapat dipulihkan jika data browser terhapus atau perangkat berganti. Jangan memasukkan kata sandi atau data pribadi ke kolom karya. Ekspor backup secara berkala.
 
