@@ -17,6 +17,9 @@ Registrasi tanpa email/Gmail, login dengan nama pengguna dan kata sandi, pengatu
 ## v1.0 — Fondasi stabilisasi (rilis dasar)
 **Implementasi awal:** indikator koneksi, fokus keyboard yang terlihat, penanganan kegagalan penyimpanan lokal, dan validasi/sanitasi impor backup. **Belum diklaim selesai:** pengujian fisik menyeluruh di berbagai Android/desktop, audit keamanan independen, dan verifikasi aksesibilitas lengkap. Akun serta data masih lokal.
 
+## v1.1 — Progres membaca lokal
+Navigasi bagian, tombol sebelumnya/berikutnya, pemilih bagian, progres bacaan lokal, tombol lanjutkan membaca, serta ekspor/impor progres melalui backup. Belum ada sinkronisasi lintas perangkat.
+
 ## v2.0 — Akun dan profil
 Autentikasi di server Larya sendiri tanpa kewajiban Gmail/email, pemulihan akun melalui mekanisme Larya, profil pembaca/kreator, nama pena, pengaturan privasi, kontrol sesi, serta hak akses yang jelas. Tidak menyimpan kata sandi dalam bentuk teks biasa.
 
