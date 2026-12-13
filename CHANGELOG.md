@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.24.1 — Perbaikan integritas API Koin & Kontrak
+- Mengizinkan metode `PATCH` pada preflight CORS agar panel pengelolaan kontrak dapat memanggil endpoint perubahan status.
+- Menyatukan perubahan status kontrak selesai dan pencatatan hadiah koin dalam satu batch transaksional D1; keduanya gagal/berhasil bersama.
+- Ini merupakan perbaikan backend; API tetap belum aktif sampai database D1 dan Cloudflare Worker dikonfigurasi serta di-deploy.
+
 ## v1.23.0
 - Unified button, form-control, focus, card, and interactive-state styling for a cleaner interface.
 - Refined dialogs and popovers with rounded surfaces, softer backdrop, responsive sizing, and reduced-motion support.
