@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.23.0
+- Unified button, form-control, focus, card, and interactive-state styling for a cleaner interface.
+- Refined dialogs and popovers with rounded surfaces, softer backdrop, responsive sizing, and reduced-motion support.
+- Removed unnecessary visible borders/side-rail effects from major interactive cards while preserving clear grouping and accessibility focus indicators.
+- Added dark-mode styling for dialogs and form controls.
+- Updated service-worker cache namespace to v1.23.0.
+- No feature workflows or stored user content were intentionally removed or migrated in this visual polish release.
+
 ## v1.22.0
 - Added optional series assignment for standalone works: creators can leave a work independent, add it to an existing series, or create a new series.
 - Supports multiple independently named series, each containing any number of works.
