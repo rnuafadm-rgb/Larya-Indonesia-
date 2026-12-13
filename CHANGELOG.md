@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.18.0
+- Replaced free-text related-work entry with a selector populated from saved works; new links store a stable related work ID rather than relying on title text matching.
+- Linked works now share a series group automatically. Linking to any work already in a group joins that existing group; connected works are grouped even when their earlier links used legacy title-based references.
+- Creator name is taken from the signed-in account display name and is read-only in the publishing form, so creators do not need to re-enter a pen name for every new work.
+- Selecting a series tile now filters the catalog to that series' works rather than searching for an exact series label in titles and descriptions.
+- Updated the service-worker cache namespace to v1.18.0.
+- This remains a local-browser publishing prototype; the grouping and creator defaults do not imply shared server storage or cross-device sync.
+
 ## v1.17.0
 - Linked standalone works automatically join the related work's series when a sequel, prequel, spin-off, or side story points to an existing title.
 - A connected standalone work can be assigned to the same group when it links to a related work.
