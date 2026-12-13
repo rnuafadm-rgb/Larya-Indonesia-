@@ -13,10 +13,21 @@ jobs:
   deploy-worker:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Download repository source
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl --fail --silent --show-error --location \
+            -H "Authorization: Bearer $GITHUB_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/zipball/main" \
+            --output "$RUNNER_TEMP/larya-source.zip"
+          mkdir -p "$RUNNER_TEMP/larya-source"
+          unzip -q "$RUNNER_TEMP/larya-source.zip" -d "$RUNNER_TEMP/larya-source"
+          source_dir="$(find "$RUNNER_TEMP/larya-source" -mindepth 1 -maxdepth 1 -type d -print -quit)"
+          test -n "$source_dir"
+          cp -a "$source_dir/." "$GITHUB_WORKSPACE/"
       - name: Validate deployment secrets
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
