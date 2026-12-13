@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.17.0
+- Linked standalone works automatically join the related work's series when a sequel, prequel, spin-off, or side story points to an existing title.
+- A connected standalone work can be assigned to the same group when it links to a related work.
+- Related works in the same series name are grouped together in the series shelf; manual series naming remains optional when a related title can be resolved.
+- Existing relationship types remain available; series grouping is dynamic based on linked titles and shared series names.
+
+
 ## v1.16.0
 - Removed the `Naskah` category and the `Seri` / `Antologi` work-type choices; sequel, prequel, spin-off, and side-story relationships remain.
 - Added private/public visibility for works. New works default to private; public works appear in the public catalog. Private works are restricted to their creator in this browser.
