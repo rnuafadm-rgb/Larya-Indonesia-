@@ -1,40 +1,73 @@
 # Larya Indonesia
 
-**Larya Indonesia** adalah ruang untuk membaca, menulis, dan menerbitkan karya kreatif: novel, cerita pendek, komik, manga, manhwa, manhua, webtoon, puisi, naskah, visual novel, dan format lain.
+**Larya Indonesia** adalah ruang membaca dan menerbitkan karya kreatif: novel, cerita pendek, komik, manga, manhwa, manhua, webtoon, puisi, naskah, visual novel, dan format lain.
 
-## Status saat ini — v0.1.1
+## Status — v0.2.0 (prototipe)
 
-Prototipe web responsif untuk Android dan desktop. Fitur yang tersedia:
-- Katalog lokal dengan pencarian dan filter kategori.
-- Form penerbitan karya dengan judul, sinopsis, genre, nama pena, dan sampul.
-- Banyak bab per karya, termasuk fitur edit dan hapus.
-- Favorit/koleksi pribadi.
-- Ekspor dan impor backup JSON.
-- Manifest PWA, ikon, cache offline, dan petunjuk menambahkan pintasan ke layar utama Android.
-- Panduan penggunaan dan roadmap 0.0–10.0 di dalam situs.
+Fitur yang sudah tersedia pada prototipe:
+- Katalog lokal, pencarian, dan filter kategori.
+- Form penerbitan karya, genre, sinopsis, nama pena, dan sampul.
+- Penanda hubungan karya: mandiri, seri, sekuel, prekuel, spin-off, antologi, atau cerita sampingan.
+- Banyak bagian dengan label **Prolog, Bab, Epilog, Interlude, Catatan Penulis, Bonus,** dan **Side Story**.
+- Edit dan hapus karya, favorit/koleksi, serta backup/pemulihan JSON.
+- Profil lokal dengan label **Pembaca • juga Penulis**, **Penulis • juga Pembaca**, atau **Pembaca**.
+- Tautan khusus per karya untuk membuka halaman bacanya.
+- PWA dasar dan cache offline.
 
-## Jalankan / buka
+## Buka dan gunakan
 
-Situs diterbitkan melalui GitHub Pages. Perubahan pada branch `main` akan memicu workflow penerbitan otomatis. Jika perubahan belum terlihat, buka ulang situs atau bersihkan cache situs setelah deployment selesai.
+Situs dirancang responsif untuk ponsel Android dan desktop. Buka beranda, pilih **Studio** untuk menulis, atau **Jelajahi** untuk membaca. Menu **Identitas** mengatur nama tampilan dan label peran lokal.
 
-## Batasan prototipe
+### Cara menerbitkan novel atau karya
 
-Versi ini **belum menjadi platform publik multi-pengguna**. Data karya tersimpan di browser pada perangkat yang digunakan, bukan di database online. Karena itu:
-- Karya yang ditambahkan di satu perangkat tidak otomatis tampil di perangkat atau akun orang lain.
-- Menghapus data browser dapat menghapus karya lokal; ekspor backup secara berkala.
-- Login, sinkronisasi cloud, unggah gambar komik ke server, komentar publik, komunitas, moderasi, dan sistem pembayaran belum aktif.
+1. Buka **Studio**.
+2. Isi judul, kategori, genre, sinopsis, dan nama pena.
+3. Pilih hubungan karya: mandiri, bagian dari seri, sekuel, prekuel, spin-off, antologi, atau cerita sampingan.
+4. Isi nama seri dan judul karya terkait bila diperlukan.
+5. Tambahkan bagian pertama. Pilih label **Prolog**, **Bab**, **Epilog**, **Interlude**, **Catatan Penulis**, **Bonus**, atau **Side Story**.
+6. Tekan **Tambah bab** untuk menambah bagian sebanyak yang diperlukan.
+7. Simpan. Karya akan tampil di katalog lokal.
+8. Gunakan **Bagikan tautan** untuk menyalin tautan khusus karya.
 
-## Cara mengusulkan fitur
+### Label peran pengguna
 
-Sertakan:
-1. Nama fitur dan masalah yang ingin diselesaikan.
-2. Pengguna yang membutuhkan fitur (pembaca, kreator, atau moderator).
-3. Alur penggunaan dari awal sampai selesai.
-4. Data yang perlu disimpan dan siapa yang boleh melihatnya.
-5. Contoh hasil yang diharapkan dan cara menguji keberhasilannya.
+- **Pembaca • juga Penulis:** fokus utama membaca, tetapi boleh menerbitkan karya.
+- **Penulis • juga Pembaca:** fokus utama menulis, dan juga dapat membaca.
+- **Pembaca:** label pembaca saja; tidak menampilkan embel-embel penulis.
 
-Setiap perubahan kode harus diuji, dicatat pada changelog, lalu diterbitkan melalui workflow. Jangan menganggap tahap roadmap sudah tersedia sebelum implementasi dan pengujian selesai.
+Pada v0.2.0, label peran dan karya masih tersimpan di browser perangkat. Pilihan peran belum menjadi izin akun server.
 
-## Roadmap
+## Batasan yang perlu diketahui
 
-Rincian target **v0.0 sampai v10.0** berada di `ROADMAP.md` dan pada menu **Panduan** di situs. Saat ini proyek masih berada pada tahap prototipe v0.1.x.
+**v0.2.0 belum menjadi platform multi-pengguna online.** Data karya tersimpan di penyimpanan lokal browser. Tautan khusus saat ini adalah rute ke karya pada situs, tetapi orang lain belum otomatis dapat membaca karya jika data tersebut belum tersedia di browser mereka. Karya yang dibuat di satu perangkat tidak otomatis muncul di perangkat orang lain.
+
+Login, database online, sinkronisasi, profil publik, komentar, komunitas, unggah gambar komik ke server, moderasi, dan monetisasi belum aktif. Jangan memasukkan kata sandi atau data pribadi ke kolom karya. Ekspor backup secara berkala.
+
+## Cara mengusulkan fitur berikutnya
+
+Gunakan langkah yang sama untuk setiap perubahan:
+1. **Tujuan:** fitur apa yang ingin ditambahkan dan masalah apa yang diselesaikan?
+2. **Pengguna:** pembaca, penulis, keduanya, atau moderator?
+3. **Alur:** dari menu mana dimulai, tombol apa yang ditekan, dan hasil apa yang diharapkan?
+4. **Data:** apa yang disimpan, siapa yang boleh melihat, mengubah, atau menghapusnya?
+5. **Rancangan:** tentukan tampilan ponsel, pesan kesalahan, dan kondisi kosong.
+6. **Implementasi:** tambahkan fitur tanpa menghilangkan kemampuan yang sudah ada.
+7. **Pengujian:** uji Android, desktop, data kosong, input salah, dan kondisi offline.
+8. **Rilis:** perbarui changelog, nomor versi, lalu periksa hasil publikasi.
+
+## Roadmap v0.0–v10.0
+
+Rencana lengkap ada di ROADMAP.md dan menu **Panduan** pada situs. Nomor versi adalah target bertahap, bukan klaim bahwa semua fitur sudah tersedia.
+
+- **v0.0:** fondasi dan rancangan.
+- **v0.1–v0.2:** prototipe lokal dan fitur dasar menulis/membaca.
+- **v1.0:** stabilisasi dan pengujian.
+- **v2.0:** akun, login, dan profil.
+- **v3.0:** database serta sinkronisasi online.
+- **v4.0:** studio kreator lanjutan dan pengelolaan seri.
+- **v5.0:** pengalaman membaca lengkap.
+- **v6.0:** dukungan komik, manga, dan webtoon.
+- **v7.0:** komunitas dan moderasi.
+- **v8.0:** pencarian dan penemuan karya.
+- **v9.0:** ekosistem kreator.
+- **v10.0:** platform matang, aman, terukur, dan siap dioperasikan jangka panjang.
