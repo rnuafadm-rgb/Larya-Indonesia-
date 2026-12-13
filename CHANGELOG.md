@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.21.0
+- Removed the manual series-name field from Creator Studio; creators only select the related work and relationship type.
+- Series names are inherited automatically from the first/root work in the linked relationship chain, including third and later sequels.
+- Editing an existing work no longer asks creators to enter or re-enter a series name.
+- Updated the service-worker cache namespace to v1.21.0.
+
 ## v1.20.0
 - Restored the established “Seri” wording in the library tab and Creator Studio; the label is not renamed to “Kelompok”.
 - Kept automatic grouping based on connected sequel, prequel, spin-off, and side-story relationships.
