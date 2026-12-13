@@ -13,7 +13,7 @@
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap nav"><div class="brand">Larya <span>Indonesia</span></div><nav class="navlinks"><button class="active" data-page="home">Beranda</button><button data-page="catalog">Jelajahi</button><button data-page="publish">Upload Karya</button><button data-page="library">Koleksi</button></nav></div></header>
+<header class="top"><div class="wrap nav"><div class="brand">Larya <span>Indonesia</span></div><nav class="navlinks"><button class="active" data-page="home">Beranda</button><button data-page="catalog">Jelajahi</button><button data-page="publish">Upload Karya</button><button data-page="library">Koleksi</button><button data-page="guide">Panduan</button></nav></div></header>
 <main class="wrap">
 <section id="home" class="page">
 <div class="hero"><div><div class="eyebrow">RUANG UNTUK SETIAP CERITA</div><h1>Cerita hebat<br>dimulai dari sini.</h1><p>Larya Indonesia adalah ruang untuk membaca, menulis, dan membagikan novel, cerita pendek, komik, puisi, naskah, serta karya kreatif lainnya.</p><div class="tools"><button data-go="publish">＋ Terbitkan Karya</button><button class="secondary" data-go="catalog">Jelajahi Karya</button></div></div><div class="heroCard"><div class="symbol">✦ 📚</div><div><strong>Setiap karya punya tempat.</strong><div class="muted">Mulai dari satu halaman, tumbuh menjadi semesta.</div></div></div></div>
@@ -22,6 +22,36 @@
 <section id="catalog" class="page hidden section"><div class="sectionHead"><div><div class="eyebrow">KATALOG LARYA</div><h2>Jelajahi karya</h2><div class="muted">Cari berdasarkan judul, kategori, atau genre.</div></div></div><div class="tools"><input id="search" class="field" placeholder="Cari judul atau genre..."><select id="filter" class="field" style="max-width:190px"><option value="">Semua kategori</option><option>Novel</option><option>Cerita Pendek</option><option>Komik</option><option>Puisi</option><option>Naskah</option><option>Visual Novel</option><option>Lainnya</option></select></div><div id="catalogGrid" class="grid"></div><div id="catalogEmpty" class="empty hidden"><div class="symbol">📚</div><h3>Belum ada karya di katalog</h3><p>Jadilah kreator pertama yang mengisi Larya Indonesia. Karya yang kamu tambahkan akan tampil di perangkat ini.</p><button data-go="publish">Upload Karya Pertama</button></div></section>
 <section id="publish" class="page hidden section"><div class="eyebrow">STUDIO KREATOR</div><h2>Terbitkan karya</h2><p class="muted">Isi formulir di bawah untuk menambahkan karya ke katalog lokal perangkat ini.</p><form id="publishForm" class="panel"><div class="formgrid"><div><label for="title">Judul karya *</label><input class="field" id="title" required maxlength="90" placeholder="Contoh: Ancient"></div><div><label for="category">Kategori *</label><select class="field" id="category"><option>Novel</option><option>Cerita Pendek</option><option>Komik</option><option>Puisi</option><option>Naskah</option><option>Visual Novel</option><option>Lainnya</option></select></div><div><label for="author">Nama kreator</label><input class="field" id="author" maxlength="50" placeholder="Nama pena"></div><div><label for="genre">Genre / tema</label><input class="field" id="genre" maxlength="80" placeholder="Fantasi, slice of life, ..."></div><div class="wide"><label for="synopsis">Sinopsis</label><textarea class="field" id="synopsis" maxlength="700" placeholder="Ceritakan gambaran singkat karya..."></textarea></div><div class="wide"><label for="body">Isi karya / bab pertama *</label><textarea class="field" id="body" required placeholder="Mulai tulis karya atau tempel isi bab pertama..."></textarea></div></div><div class="tools"><button type="submit">Simpan ke Katalog</button><button type="reset" class="secondary">Kosongkan</button></div><div id="publishNotice" class="notice"></div></form><div class="panel muted"><strong>Catatan penyimpanan:</strong> versi percobaan ini menyimpan karya di penyimpanan browser pada perangkat yang digunakan. Karya belum otomatis terlihat oleh pengguna lain dan belum tersinkron ke server.</div></section>
 <section id="library" class="page hidden section"><div class="eyebrow">KOLEKSI PRIBADI</div><h2>Karya tersimpan</h2><p class="muted">Karya yang kamu tandai akan muncul di sini.</p><div id="libraryGrid" class="grid"></div><div id="libraryEmpty" class="empty"><div class="symbol">☆</div><h3>Koleksimu masih kosong</h3><p>Buka katalog lalu tekan Simpan pada karya yang ingin kamu baca lagi.</p><button data-go="catalog">Cari karya</button></div></section>
+<section id="guide" class="page hidden section">
+<div class="eyebrow">PANDUAN PENGGUNA</div><h2>Cara menggunakan Larya Indonesia</h2>
+<p class="muted">Panduan singkat agar kamu tahu fungsi setiap menu dan langkah saat menambahkan karya.</p>
+<div class="panel"><h3>1. Cara menerbitkan karya</h3><ol>
+<li>Buka menu <strong>Upload Karya</strong> atau tekan tombol <strong>Terbitkan Karya</strong>.</li>
+<li>Isi <strong>Judul karya</strong> dengan nama novel, komik, puisi, atau karya lain.</li>
+<li>Pilih <strong>Kategori</strong> sesuai bentuk karya. Pilih “Lainnya” jika belum ada kategori yang cocok.</li>
+<li>Isi <strong>Nama kreator</strong> dengan nama pena (boleh dikosongkan).</li>
+<li>Isi <strong>Genre / tema</strong>, misalnya fantasi, komedi, psikologi, atau slice of life.</li>
+<li>Tulis <strong>Sinopsis</strong> agar pembaca tahu gambaran ceritanya.</li>
+<li>Tempelkan <strong>Isi karya / bab pertama</strong>, lalu tekan <strong>Simpan ke Katalog</strong>.</li>
+<li>Buka menu <strong>Jelajahi</strong> untuk melihat karya yang baru ditambahkan.</li>
+</ol></div>
+<div class="panel"><h3>2. Fungsi setiap menu</h3>
+<ul><li><strong>Beranda:</strong> halaman utama dan pintasan ke fitur penting.</li>
+<li><strong>Jelajahi:</strong> mencari karya berdasarkan judul, kreator, genre, dan kategori.</li>
+<li><strong>Upload Karya:</strong> menambahkan karya baru ke katalog pada perangkat ini.</li>
+<li><strong>Koleksi:</strong> menyimpan karya pilihan agar mudah ditemukan kembali.</li>
+<li><strong>Panduan:</strong> melihat petunjuk penggunaan dan informasi fitur.</li>
+</ul></div>
+<div class="panel"><h3>3. Cara membaca dan menyimpan karya</h3>
+<ol><li>Buka <strong>Jelajahi</strong>.</li><li>Gunakan kotak pencarian atau filter kategori.</li><li>Tekan <strong>Baca karya</strong> untuk membuka isi karya.</li><li>Tekan <strong>Simpan</strong> untuk memasukkannya ke menu Koleksi.</li></ol></div>
+<div class="panel"><h3>4. Jika ingin menambahkan fitur atau kategori baru</h3>
+<p>Catat nama fitur yang diinginkan dan kegunaannya. Contoh: “Tambahkan upload sampul”, “Tambahkan kategori webtoon”, atau “Buat halaman profil kreator”. Sampaikan permintaan itu saat meminta pembaruan Larya Indonesia. Perubahan pada kode situs akan dilakukan di repository, lalu situs perlu diterbitkan ulang agar versi terbaru tampil.</p>
+</div>
+<div class="panel"><h3>5. Catatan penting versi percobaan</h3>
+<p>Karya dan koleksi pada versi ini disimpan di <strong>browser/perangkat yang digunakan</strong>. Artinya, karya belum otomatis muncul di HP atau akun orang lain. Jangan hapus data situs/browser sebelum mengekspor atau mencadangkan karya. Login, sinkronisasi online, unggah gambar komik, komentar publik, dan komunitas bersama masih termasuk pengembangan berikutnya.</p>
+</div>
+<div class="tools"><button data-go="publish">＋ Tambahkan karya sekarang</button><button class="secondary" data-go="home">Kembali ke beranda</button></div>
+</section>
 <section id="reader" class="page hidden reader"><button class="secondary" data-go="catalog">← Kembali ke katalog</button><div id="readerContent"></div></section>
 </main>
 <footer class="footer"><div class="wrap"><strong>Larya Indonesia</strong> · Ruang membaca dan menerbitkan karya kreatif.<br>Versi percobaan awal · Data karya tersimpan lokal di browser.</div></footer>
