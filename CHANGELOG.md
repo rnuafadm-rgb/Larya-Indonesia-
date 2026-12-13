@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.25.0 — Kesiapan deployment backend Koin & Kontrak
+- Mencegah lebih dari satu kontrak aktif (pending/accepted) untuk karya yang sama melalui unique partial index; API juga mengubah konflik database menjadi respons 409 yang dapat dipahami.
+- Menambahkan pengujian skema D1 berbasis SQLite untuk pembuatan tabel, batasan status, kontrak aktif, pencatatan saldo, pencegahan hadiah ganda, dan foreign-key cascade.
+- Menambahkan workflow GitHub Actions untuk memeriksa sintaks Worker dan menguji skema pada setiap push/pull request.
+- Menambahkan workflow deployment Worker yang dijalankan manual setelah rahasia Cloudflare dan ID database disiapkan; workflow menerapkan skema D1, memasang secret pemilik, lalu menerbitkan Worker.
+- Memperbarui label versi situs dan cache PWA. Tidak ada karya, akun lokal, atau data browser yang dihapus.
+- Status: ini menyiapkan dan menguji kode/deployment pipeline; API tetap belum aktif sampai pemilik mengisi kredensial Cloudflare di GitHub Actions dan menjalankan deployment.
+
 ## v1.24.1 — Perbaikan integritas API Koin & Kontrak
 - Mengizinkan metode `PATCH` pada preflight CORS agar panel pengelolaan kontrak dapat memanggil endpoint perubahan status.
 - Menyatukan perubahan status kontrak selesai dan pencatatan hadiah koin dalam satu batch transaksional D1; keduanya gagal/berhasil bersama.
