@@ -112,3 +112,11 @@
 - Preserved the existing local Creator Studio, catalog filters, accounts, favorites, reading progress/history, reader settings, and backup tools.
 - Updated the service-worker cache namespace to v1.12.0.
 - The service remains a local browser prototype; online accounts, shared publishing, cross-device sync, and monetization are not enabled.
+
+
+## v1.12.1
+- Revised Indonesian interface copy across the bookshelf, catalog, Creator Studio, local account, collection, reader, announcements, and help pages.
+- Replaced outdated or inconsistent labels such as the old “Upload” navigation reference and mixed “backup/draft/bookmark” wording.
+- Clarified that accounts, works, collections, and reading history remain local to the current browser; online accounts, public publishing, cloud sync, and coin transactions are not active.
+- Updated empty states, confirmation prompts, validation messages, and reader navigation wording.
+- Updated the service-worker cache namespace to v1.12.1.
