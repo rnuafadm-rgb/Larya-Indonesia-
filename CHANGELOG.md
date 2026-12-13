@@ -9,3 +9,11 @@
 ## v0.1.0
 - Initial web prototype with local catalogue, creator form, multiple chapters, reading view, favorites, search, filters, and JSON backup/restore.
 - Added basic PWA manifest and service worker.
+
+
+## v0.2.0
+- Added local user-role labels for reader-only, reader-writer, and writer-reader profiles.
+- Added work relationship labels for standalone works, series, sequels, prequels, spin-offs, anthologies, and side stories.
+- Added chapter-section labels for Prologue, Chapter, Epilogue, Interlude, Author Note, Bonus, and Side Story.
+- Added per-work reading routes and share-link controls, with an explicit local-storage limitation notice.
+- Updated the prototype documentation and cache version.
