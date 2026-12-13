@@ -131,12 +131,15 @@ async function requireUser(request, env) {
   return user;
 }
 async function handle(request, env) {
-  if (!env.DB) return json({ error: "Database belum dikonfigurasi." }, 503);
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
   const method = request.method;
 
-  if (method === "GET" && path === "/api/health") return json({ ok: true, service: "Larya API", version: "0.1.0" });
+  // Liveness must remain testable even before D1 is attached.
+  if (method === "GET" && path === "/api/health") {
+    return json({ ok: true, service: "Larya API", version: "0.2.0", databaseConfigured: !!env.DB });
+  }
+  if (!env.DB) return json({ error: "Database belum dikonfigurasi." }, 503);
 
   if (method === "POST" && path === "/api/register") {
     const data = await readJson(request);
