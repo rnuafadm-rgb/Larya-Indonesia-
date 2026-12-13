@@ -46,3 +46,8 @@
 - Added per-local-account draft restore and discard controls.
 - Draft includes metadata, chapters, and selected cover image; it remains in the current browser/device.
 - No cloud draft sync or online publishing is implied.
+
+## v1.3.0
+- Added per-chapter bookmarks and adjustable reader text size (14–24 px).
+- Added backup export/import support for chapter bookmarks and reader font preference, with validation and rollback on storage failure.
+- Kept bookmarks and reader settings local to the current browser/device.
