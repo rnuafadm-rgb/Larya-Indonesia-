@@ -120,3 +120,10 @@
 - Clarified that accounts, works, collections, and reading history remain local to the current browser; online accounts, public publishing, cloud sync, and coin transactions are not active.
 - Updated empty states, confirmation prompts, validation messages, and reader navigation wording.
 - Updated the service-worker cache namespace to v1.12.1.
+
+## v1.13.0
+- Refined Indonesian interface copy for clarity and consistency.
+- Renamed the work relationship selector to **Jenis karya**.
+- Made series and related-work fields conditional on the selected work type; standalone works no longer show or save unnecessary relationship metadata.
+- Updated Creator Studio guidance and the reader label for related works.
+- Refreshed the service-worker cache namespace for this release.
