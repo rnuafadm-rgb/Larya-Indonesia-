@@ -51,3 +51,10 @@
 - Added per-chapter bookmarks and adjustable reader text size (14–24 px).
 - Added backup export/import support for chapter bookmarks and reader font preference, with validation and rollback on storage failure.
 - Kept bookmarks and reader settings local to the current browser/device.
+
+## v1.4.0
+- Added genre filters based on creator-entered genre metadata.
+- Added catalog sorting by newest, title ascending/descending, and chapter count.
+- Improved no-results messaging and one-tap filter reset.
+- Added creation timestamps to new works and retained valid timestamps during backup import.
+- All catalog data remains local to the browser/device.
