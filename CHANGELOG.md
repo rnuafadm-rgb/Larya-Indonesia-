@@ -58,3 +58,7 @@
 - Improved no-results messaging and one-tap filter reset.
 - Added creation timestamps to new works and retained valid timestamps during backup import.
 - All catalog data remains local to the browser/device.
+
+## v1.5.0
+- Added dark, light, and sepia reader themes for the reading text area.
+- Persisted reader theme locally and included it in backup export/import with safe validation and rollback.
