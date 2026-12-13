@@ -1,0 +1,11 @@
+{
+  "name": "Larya Indonesia",
+  "short_name": "Larya",
+  "description": "Ruang membaca dan menerbitkan karya kreatif.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#101526",
+  "icons": []
+}
