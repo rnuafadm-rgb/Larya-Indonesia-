@@ -41,6 +41,9 @@ Filter katalog berdasarkan nama pena/kreator. Fitur ini menelusuri metadata yang
 ## v1.8 — Pengelolaan urutan bab
 Tombol naik/turun untuk mengatur urutan bagian karya di Studio; perubahan tersimpan dalam draft otomatis.
 
+## v1.9 — Riwayat membaca lokal
+Riwayat hingga 30 karya terakhir, posisi bagian terakhir, waktu membaca, tombol lanjutkan, dan backup/restore.
+
 ## v2.0 — Akun dan profil
 Autentikasi di server Larya sendiri tanpa kewajiban Gmail/email, pemulihan akun melalui mekanisme Larya, profil pembaca/kreator, nama pena, pengaturan privasi, kontrol sesi, serta hak akses yang jelas. Tidak menyimpan kata sandi dalam bentuk teks biasa.
 
