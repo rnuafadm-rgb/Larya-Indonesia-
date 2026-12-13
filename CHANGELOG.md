@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.27.0 — peran ganda pemilik
+- Akun Pemilik Larya kini menampilkan identitas peran Pemilik, Editor, dan Tester secara bersamaan.
+- Label peran ditampilkan pada area akun dan identitas header tanpa membuat akun terpisah.
+- Menjelaskan bahwa panel moderasi editorial dan pengujian terpusat masih memerlukan pengembangan backend; tampilan peran pada versi lokal bukan bukti bahwa workflow moderasi online telah aktif.
+- Tidak mengubah atau menghapus akun maupun karya yang tersimpan.
+
+
 ## v1.26.0 — panduan Koin dan kontrak kreator
 - Menambahkan persyaratan memperoleh Koin melalui pengajuan kontrak kreator: akun penulis, karya orisinal dan lengkap, pemeriksaan admin, persetujuan kontrak, serta verifikasi penyelesaian.
 - Memperjelas alur pengajuan, peninjauan, pemberian Koin, dan rencana penukaran setelah fitur pembayaran resmi aktif.
