@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.14.2
+- Removed reader/writer role labels and selectors; the single owner account can publish and manage works directly.
+- Removed the reader/writer role explanation from the guide.
+
+
 ## v1.14.1
 - Simplified the work relationship label from “Bagian dari seri” to “Seri”.
 - Simplified account role choices to “Pembaca” and “Penulis”; existing saved role values remain compatible.
