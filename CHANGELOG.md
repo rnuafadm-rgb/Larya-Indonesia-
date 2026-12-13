@@ -71,3 +71,8 @@
 - Added a creator-name filter to the catalog, populated from locally available work metadata.
 - Filter options update with the local catalog and can be cleared with other search filters.
 - This is local creator discovery, not a public creator profile or cross-device account service.
+
+## v1.8.0
+- Added move-up and move-down controls for chapter/section ordering in Creator Studio.
+- Reordering and deletion trigger the existing local autosave draft mechanism.
+- Chapter content order is preserved in the work and JSON backup.
