@@ -70,3 +70,25 @@ Belum tersedia pencairan uang, transfer DANA, kurs koin, atau sistem pembayaran.
 - CORS menerima `PATCH` untuk endpoint admin kontrak.
 - Penyelesaian kontrak dan pemberian koin dijalankan dalam satu `DB.batch()` transaksional.
 - Endpoint belum dapat dipakai publik sebelum D1 dan Worker dibuat, rahasia konfigurasi diisi, dan Worker di-deploy.
+
+
+## v1.25.0 — pengujian dan deployment terotomasi
+
+- Tes skema otomatis: `python -m unittest discover -s tests -p 'test_*.py'` dari direktori `backend/worker`.
+- Pemeriksaan sintaks Worker: `node --check src/index.js`.
+- GitHub Actions menjalankan kedua pemeriksaan tersebut pada push dan pull request.
+- Workflow **Deploy Larya API (Cloudflare Worker)** tersedia melalui tab Actions dan hanya dijalankan manual.
+
+### Secret GitHub yang harus disiapkan sebelum deploy
+
+Tambahkan repository Actions secrets berikut di GitHub (Settings → Secrets and variables → Actions):
+- `CLOUDFLARE_API_TOKEN` — token Cloudflare dengan izin Workers Scripts:Edit dan D1:Edit.
+- `CLOUDFLARE_ACCOUNT_ID` — ID akun Cloudflare.
+- `D1_DATABASE_ID` — ID database D1 bernama `larya-indonesia` yang sudah dibuat.
+- `OWNER_USERNAME` — username akun pemilik Larya yang akan didaftarkan.
+- `OWNER_SETUP_KEY` — kunci rahasia sekali pakai untuk pendaftaran awal akun pemilik.
+- `ALLOWED_ORIGIN` — origin situs publik, saat ini `https://rnuafadm-rgb.github.io`.
+
+Jangan menaruh nilai secret di source code, issue, atau percakapan. Setelah secret tersedia, buka **Actions → Deploy Larya API (Cloudflare Worker) → Run workflow**. Workflow akan menerapkan skema terbaru, memasang dua secret pemilik ke Worker, dan melakukan deploy. Workflow tidak membuat akun Cloudflare atau database D1 untuk pengguna.
+
+**Batas aktivasi:** Worker yang berhasil di-deploy belum otomatis mengaktifkan dompet pada website. Frontend masih memakai akun lokal; integrasi akun server dan jalur API satu-origin perlu diselesaikan sebelum transaksi Koin/Kontrak dapat dipakai dari situs publik. Domain/route API yang satu-site juga diperlukan agar cookie sesi aman bekerja konsisten pada browser mobile.
