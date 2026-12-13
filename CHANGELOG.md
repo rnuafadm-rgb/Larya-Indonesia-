@@ -1,6 +1,12 @@
 # Changelog
 
 ## v1.21.0
+- Sequel, prequel, spin-off, and side-story publishing no longer asks creators to enter a series name; selecting an already-linked work is sufficient.
+- New related works inherit the series title from the original/root work in the relationship chain, including third and later sequels.
+- Series metadata is propagated through the linked chain so the library can render one consistent series shelf.
+- Updated the service-worker cache namespace to v1.21.0.
+
+## v1.21.0
 - Removed the manual series-name field from Creator Studio; creators only select the related work and relationship type.
 - Series names are inherited automatically from the first/root work in the linked relationship chain, including third and later sequels.
 - Editing an existing work no longer asks creators to enter or re-enter a series name.
