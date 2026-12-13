@@ -11,18 +11,119 @@
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:25px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{padding:10px 0;gap:8px}.navlinks{width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:3px}.navlinks button{font-size:12px;padding:8px 11px;white-space:nowrap}.connectionStatus{margin-left:auto}}
 @media(max-width:520px){.wrap{padding:0 14px}.page{padding:22px 0 42px}.grid{gap:10px}.cover{height:180px}.cardBody{padding:11px}.card h3{font-size:16px}.cardActions button{font-size:11px;padding:7px 9px}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.roadmap{grid-template-columns:1fr}.hero{padding-top:20px;gap:15px}h1{letter-spacing:-.8px}.heroBox{min-height:145px;padding:18px}.panel{padding:15px;border-radius:17px}.sectionHead{align-items:center}.brand{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* v1.11.0 — visual structure aligned to the simple book-library reference */
+:root{--bg:#f7f6f2;--panel:#fff;--panel2:#f5f4ef;--line:#e9e7df;--txt:#292a27;--muted:#898a83;--a:#526b50;--a2:#3e573e;--shadow:0 3px 14px rgba(35,38,27,.055)}
+body{background:var(--bg);font-size:14px}
+.top{background:rgba(255,255,255,.96);border-bottom:1px solid #ecebe5}
+.nav{min-height:68px;gap:14px}
+.brand{font-family:Georgia,serif;font-size:25px;letter-spacing:-.9px;color:#344533}
+.brand span{color:#758766}
+.navlinks{gap:3px}
+.navlinks button{font-size:13px;color:#686b63;padding:8px 13px}
+.navlinks button.active,.navlinks button:hover{background:#edf1e9;color:#40583e}
+.connectionStatus{font-size:10px;padding:4px 9px}
+.headerTools{display:flex;align-items:center;gap:8px}
+.headerIcon{width:37px;height:37px;padding:0;display:grid;place-items:center;border-radius:50%;background:#f4f5f0;color:#526b50;border:1px solid #e8eae2;font-size:16px}
+.headerIcon:hover{background:#e8eee4;color:#3e573e}
+.page{padding:26px 0 55px}
+.homeHero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(220px,.6fr);gap:18px;margin:6px 0 25px}
+.homeWelcome{background:#edf1e9;border:1px solid #e3e9de;border-radius:18px;padding:25px 28px;display:flex;flex-direction:column;justify-content:center;min-height:205px}
+.homeWelcome .eyebrow{color:#728467}
+.homeWelcome h1{font-size:clamp(30px,4vw,43px);margin:8px 0;color:#344333;letter-spacing:-1.2px}
+.homeWelcome p{font-size:14px;max-width:540px;margin:0 0 14px;color:#73796e}
+.homeWelcome .tools{margin:6px 0 0}
+.homeWelcome button{border-radius:10px}
+.homeAside{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow)}
+.homeAside .bookMark{font-size:31px;color:#758766}
+.homeAside strong{font-family:Georgia,serif;font-size:20px;color:#384734}
+.homeAside p{font-size:12px;color:var(--muted);margin:4px 0 0}
+.homeStats{display:flex;gap:12px;margin-top:14px}
+.homeStats span{font-size:11px;color:#72766d;background:#f6f7f3;border-radius:8px;padding:6px 9px}
+.homeSection{margin:24px 0 29px}
+.homeSection .sectionHead{margin-bottom:12px}
+.homeSection .sectionHead h2{font-size:23px;color:#30352e}
+.homeSection .sectionHead .muted{font-size:12px}
+.categoryRail{display:flex;gap:8px;overflow-x:auto;padding:2px 0 7px;scrollbar-width:thin}
+.categoryRail button{flex:0 0 auto;border-radius:9px;background:#fff;border:1px solid #e7e8e1;color:#64695f;padding:8px 13px;font-size:12px;font-weight:650}
+.categoryRail button:hover{background:#edf1e9;color:#40583e;box-shadow:none}
+.card,.panel,.readerPanel{border-radius:15px;box-shadow:0 2px 9px rgba(35,38,27,.045)}
+.card{border-color:#ebeae4}
+.card:hover{transform:translateY(-2px);box-shadow:0 7px 18px rgba(35,38,27,.08)}
+.cover{height:220px;background:linear-gradient(145deg,#e6eadf,#cbd5c2);color:#65745c}
+.cover img{object-fit:cover}
+.cardBody{padding:13px}
+.card h3{font-size:18px;color:#30372e}
+.card p{font-size:12px;line-height:1.55}
+.tag{font-size:10px;letter-spacing:.8px;color:#758765}
+.cardActions button{border-radius:9px}
+.empty{border-radius:15px;background:#fff;border-color:#e4e6dd}
+.reader{max-width:820px}
+.readerText{border-radius:12px}
+.panel{padding:18px}
+.field{border-radius:9px}
+button{border-radius:9px}
+button.secondary{border-radius:9px}
+.tools{gap:8px}
+.footer{margin-top:18px}
+#homeLatestGrid.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.seriesShelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.seriesTile{display:flex;align-items:center;gap:12px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:13px;text-align:left;color:var(--txt);box-shadow:none}
+.seriesTile:hover{background:#f5f7f2;box-shadow:none}
+.seriesTile .seriesIcon{width:43px;height:52px;flex:0 0 43px;border-radius:6px;background:#e9eee4;display:grid;place-items:center;font-size:21px;color:#64775b}
+.seriesTile strong{display:block;font-family:Georgia,serif;font-size:15px;line-height:1.3}
+.seriesTile small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+body.larya-dark{--bg:#171a17;--panel:#222722;--panel2:#2a3029;--line:#394138;--txt:#ecefe8;--muted:#a4ab9e;--a:#8fa783;--a2:#a6bb98;background:var(--bg);color:var(--txt)}
+body.larya-dark .top{background:rgba(30,35,30,.96);border-color:var(--line)}
+body.larya-dark .brand,body.larya-dark h1,body.larya-dark h2,body.larya-dark .card h3{color:#e6ecdf}
+body.larya-dark .brand span{color:#a4b996}
+body.larya-dark .homeWelcome{background:#2b352b;border-color:#3c493a}
+body.larya-dark .homeWelcome h1,body.larya-dark .homeAside strong{color:#e5eddf}
+body.larya-dark .homeWelcome p,body.larya-dark .homeAside p{color:#b2bbaa}
+body.larya-dark .homeAside,body.larya-dark .card,body.larya-dark .panel,body.larya-dark .empty,body.larya-dark .seriesTile{background:var(--panel);border-color:var(--line);color:var(--txt)}
+body.larya-dark .categoryRail button,body.larya-dark .headerIcon{background:#2a3229;border-color:var(--line);color:#d9e5d2}
+body.larya-dark .navlinks button{color:#c3cbbd}
+body.larya-dark .navlinks button.active{background:#344333;color:#edf4e8}
+body.larya-dark .field,body.larya-dark .readerText{background:#1d231e;border-color:var(--line);color:var(--txt)}
+body.larya-dark .cover{background:linear-gradient(145deg,#465541,#29372b)}
+body.larya-dark .homeStats span{background:#30382f;color:#d0d8ca}
+body.larya-dark .warning{background:#302b20;border-color:#615438;color:#e4d3a8}
+@media(max-width:760px){
+ .nav{min-height:auto;padding:10px 0}
+ .navlinks{order:3;width:100%;padding-bottom:2px}
+ .headerTools{margin-left:auto}
+ .homeHero{grid-template-columns:1fr;gap:10px}
+ .homeWelcome{min-height:180px;padding:21px}
+ .homeAside{min-height:130px}
+ #homeLatestGrid.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .seriesShelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cover{height:185px}
+}
+@media(max-width:430px){
+ .brand{font-size:23px}
+ .connectionStatus{display:none}
+ .homeWelcome h1{font-size:32px}
+ .homeStats{gap:6px}
+ .homeStats span{font-size:10px;padding:6px}
+ .seriesShelf{grid-template-columns:1fr}
+ #homeLatestGrid.grid{gap:9px}
+ .cover{height:170px}
+}
+
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap nav"><div class="brand">Larya <span>Indonesia</span></div><span id="connectionStatus" class="connectionStatus" role="status" aria-live="polite">Memeriksa koneksi…</span><nav class="navlinks"><button class="active" data-page="home">Beranda</button><button data-page="catalog">Jelajahi</button><button data-page="publish">Studio</button><button data-page="library">Koleksi</button><button data-page="account">Akun</button><button data-page="profile">Identitas</button><button data-page="guide">Panduan</button></nav></div></header>
+<header class="top"><div class="wrap nav"><div class="brand">Larya <span>Indonesia</span></div><nav class="navlinks"><button class="active" data-page="home">Beranda</button><button data-page="catalog">Jelajahi</button><button data-page="publish">Studio</button><button data-page="library">Koleksi</button><button data-page="guide">Panduan</button></nav><div class="headerTools"><span id="connectionStatus" class="connectionStatus" role="status" aria-live="polite">Memeriksa koneksi…</span><button id="themeToggle" class="headerIcon" type="button" aria-label="Ubah tema" title="Ubah tema">◐</button><button class="headerIcon" type="button" data-page="account" aria-label="Akun" title="Akun">♙</button></div></div></header>
 <main class="wrap">
 <section id="home" class="page">
-<div class="hero"><div><div class="eyebrow">RUANG UNTUK SETIAP CERITA</div><h1>Cerita hebat<br>dimulai dari sini.</h1><p>Tempat membaca, menulis, dan membagikan novel, cerita pendek, komik, puisi, naskah, visual novel, serta karya kreatif lainnya.</p><div class="tools"><button data-go="publish">＋ Terbitkan karya</button><button class="secondary" data-go="catalog">Jelajahi karya</button></div><div class="small muted">Versi <span class="count">v1.10.0</span> · Tampilan baru</div></div><div class="heroBox"><div class="big">✦ 📚</div><div><strong>Setiap karya punya tempat.</strong><div class="muted">Mulai dari satu halaman, tumbuh menjadi semesta.</div></div></div></div>
-<div class="sectionHead"><h2>Selamat datang di Larya</h2><span class="muted small">Kreator × Pembaca</span></div><div class="grid">
-<article class="card"><div class="cover">📖</div><div class="cardBody"><span class="tag">Baca</span><h3>Jelajahi cerita</h3><p>Temukan karya dalam katalog.</p><div class="cardActions"><button class="secondary" data-go="catalog">Buka katalog</button></div></div></article>
-<article class="card"><div class="cover">✍️</div><div class="cardBody"><span class="tag">Kreator</span><h3>Studio penerbitan</h3><p>Buat karya, sampul, dan beberapa bab.</p><div class="cardActions"><button class="secondary" data-go="publish">Mulai menulis</button></div></div></article>
-<article class="card"><div class="cover">🗂️</div><div class="cardBody"><span class="tag">Cadangan</span><h3>Backup karya</h3><p>Ekspor dan pulihkan data dari perangkat.</p><div class="cardActions"><button class="secondary" data-go="guide">Lihat panduan</button></div></div></article>
-</div></section>
+<div class="homeHero">
+ <div class="homeWelcome"><div class="eyebrow">SELAMAT DATANG DI LARYA INDONESIA</div><h1>Temukan cerita yang ingin kamu baca.</h1><p>Satu ruang untuk membaca, menerbitkan, dan mengembangkan novel, komik, manga, webtoon, puisi, serta karya kreatif lainnya.</p><div class="tools"><button data-go="catalog">Jelajahi buku</button><button class="secondary" data-go="publish">＋ Upload karya</button></div></div>
+ <aside class="homeAside"><div class="bookMark">▤　✦</div><div><strong>Rak cerita milikmu.</strong><p>Simpan bacaan, lanjutkan bab terakhir, dan terbitkan karya sendiri.</p><div class="homeStats"><span>📚 Banyak format</span><span>✍️ Studio kreator</span></div></div></aside>
+</div>
+<div class="homeSection"><div class="sectionHead"><div><h2>Jelajahi kategori</h2><span class="muted">Pilih jenis karya yang ingin kamu temukan.</span></div></div><div id="homeCategories" class="categoryRail"><button data-go="catalog">Semua karya</button><button data-go="catalog">Novel</button><button data-go="catalog">Komik</button><button data-go="catalog">Manga</button><button data-go="catalog">Manhwa</button><button data-go="catalog">Webtoon</button><button data-go="catalog">Cerita pendek</button><button data-go="catalog">Puisi</button></div></div>
+<div class="homeSection"><div class="sectionHead"><div><h2>Buku terbaru</h2><span class="muted">Karya yang baru ditambahkan ke katalog.</span></div><button class="secondary" data-go="catalog">Lihat semua</button></div><div id="homeLatestGrid" class="grid"></div><div id="homeLatestEmpty" class="empty"><div class="symbol">📚</div><h3>Belum ada buku</h3><p>Jadilah kreator pertama yang mengisi rak Larya Indonesia.</p><button data-go="publish">Upload karya pertama</button></div></div>
+<div class="homeSection"><div class="sectionHead"><div><h2>Seri dan semesta</h2><span class="muted">Kumpulan karya yang saling terhubung.</span></div></div><div id="homeSeriesGrid" class="seriesShelf"></div><div id="homeSeriesEmpty" class="empty"><div class="symbol">▤</div><h3>Belum ada seri</h3><p>Karya yang memiliki nama seri akan muncul di sini.</p></div></div>
+</section>
 <section id="catalog" class="page hidden"><div class="sectionHead"><div><div class="eyebrow">KATALOG LARYA</div><h2>Jelajahi karya</h2><div class="muted">Cari judul, kreator, genre, atau kategori.</div></div><span id="workCount" class="count">0 karya</span></div><div class="tools"><input id="search" class="field" placeholder="Cari judul, kreator, genre, seri..."><select id="filter" class="field" style="max-width:190px"><option value="">Semua kategori</option></select><select id="genreFilter" class="field" style="max-width:190px"><option value="">Semua genre</option></select><select id="authorFilter" class="field" style="max-width:190px"><option value="">Semua kreator</option></select><select id="sortWorks" class="field" style="max-width:190px" aria-label="Urutkan karya"><option value="newest">Terbaru</option><option value="title-asc">Judul A–Z</option><option value="title-desc">Judul Z–A</option><option value="chapters-desc">Bagian terbanyak</option></select></div><div id="catalogGrid" class="grid"></div><div id="catalogEmpty" class="empty hidden"></div></section>
 <section id="publish" class="page hidden"><div class="eyebrow">STUDIO KREATOR</div><h2 id="formHeading">Terbitkan karya</h2><p class="muted">Tambahkan karya dan bab-babnya. Semua data tersimpan di browser pada perangkat ini.</p>
 <form id="publishForm" class="panel"><div class="formgrid">
@@ -70,7 +171,7 @@ function go(id){if(id!=='reader'&&new URLSearchParams(location.search).has('kary
 document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 function categories(){let sel=document.getElementById("filter"),v=sel.value,cs=[...new Set(works.map(w=>w.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"id"));sel.innerHTML='<option value="">Semua kategori</option>'+cs.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join("");sel.value=cs.includes(v)?v:"";let gs=document.getElementById("genreFilter"),gv=gs.value,all=works.flatMap(w=>String(w.genre||"").split(/[,;|]/).map(x=>x.trim()).filter(Boolean)),unique=[...new Set(all)].sort((a,b)=>a.localeCompare(b,"id"));gs.innerHTML='<option value="">Semua genre</option>'+unique.map(g=>'<option value="'+esc(g)+'">'+esc(g)+'</option>').join("");gs.value=unique.includes(gv)?gv:"";let as=document.getElementById("authorFilter"),av=as.value,authors=[...new Set(works.map(w=>String(w.author||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"id"));as.innerHTML='<option value="">Semua kreator</option>'+authors.map(a=>'<option value="'+esc(a)+'">'+esc(a)+'</option>').join("");as.value=authors.includes(av)?av:""}
 function card(w){let cover=w.cover?'<img src="'+w.cover+'" alt="Sampul '+esc(w.title)+'">':'✧';let ownerActions=currentUser&&w.ownerUsername===currentUser?'<button class="secondary" onclick="editWork(\''+w.id+'\')">Edit</button><button class="danger" onclick="deleteWork(\''+w.id+'\')">Hapus</button>':'';const saved=Number(readingProgress[w.id]||0),resume=Object.prototype.hasOwnProperty.call(readingProgress,w.id)?'<button class="secondary" onclick="readWork(\''+w.id+'\',true)">Lanjutkan</button>':'';return '<article class="card"><div class="cover">'+cover+'</div><div class="cardBody"><span class="tag">'+esc(w.category)+' · '+esc(w.workType||'Mandiri')+'</span><h3>'+esc(w.title)+'</h3><p>'+esc(w.author||'Kreator Larya')+' · '+esc(w.genre||'Tanpa genre')+' · '+(w.chapters?.length||1)+' bagian</p>'+(w.seriesName?'<p>Seri: '+esc(w.seriesName)+'</p>':'')+'<p>'+esc(w.synopsis||'Belum ada sinopsis.')+'</p><div class="cardActions"><button onclick="readWork(\''+w.id+'\')">Baca</button>'+resume+'<button class="secondary" onclick="toggleFav(\''+w.id+'\')">'+(favs.includes(w.id)?'★ Tersimpan':'☆ Simpan')+'</button><button class="secondary" onclick="shareWork(\''+w.id+'\')">Bagikan tautan</button>'+ownerActions+'</div></div></article>'}
-function renderCatalog(){categories();let q=(document.getElementById("search").value||"").trim().toLocaleLowerCase("id"),f=document.getElementById("filter").value,g=document.getElementById("genreFilter").value,author=document.getElementById("authorFilter").value,sort=document.getElementById("sortWorks").value;let arr=works.filter(w=>(!f||w.category===f)&&(!g||String(w.genre||"").split(/[,;|]/).map(x=>x.trim()).includes(g))&&(!author||String(w.author||"").trim()===author)&&[w.title,w.genre,w.author,w.synopsis,w.seriesName,w.relatedWork,w.workType].join(" ").toLocaleLowerCase("id").includes(q));arr.sort((a,b)=>sort==="title-asc"?String(a.title).localeCompare(String(b.title),"id"):sort==="title-desc"?String(b.title).localeCompare(String(a.title),"id"):sort==="chapters-desc"?(b.chapters?.length||0)-(a.chapters?.length||0):String(b.createdAt||"").localeCompare(String(a.createdAt||"")));document.getElementById("catalogGrid").innerHTML=arr.map(card).join("");const empty=document.getElementById("catalogEmpty");empty.classList.toggle("hidden",arr.length>0);empty.innerHTML=works.length===0?'<div class="symbol">📚</div><h3>Belum ada karya di katalog</h3><p>Jadilah kreator pertama yang mengisi Larya Indonesia.</p><button data-go="publish">Upload karya pertama</button>':'<div class="symbol">🔎</div><h3>Karya tidak ditemukan</h3><p>Coba ubah kata pencarian atau filter yang dipilih.</p><button class="secondary" onclick="clearCatalogFilters()">Hapus semua filter</button>';const cta=empty.querySelector("[data-go]");if(cta)cta.onclick=()=>go("publish");document.getElementById("workCount").textContent=arr.length+" ditemukan · "+works.length+" total karya"}
+function renderCatalog(){categories();let q=(document.getElementById("search").value||"").trim().toLocaleLowerCase("id"),f=document.getElementById("filter").value,g=document.getElementById("genreFilter").value,author=document.getElementById("authorFilter").value,sort=document.getElementById("sortWorks").value;let arr=works.filter(w=>(!f||w.category===f)&&(!g||String(w.genre||"").split(/[,;|]/).map(x=>x.trim()).includes(g))&&(!author||String(w.author||"").trim()===author)&&[w.title,w.genre,w.author,w.synopsis,w.seriesName,w.relatedWork,w.workType].join(" ").toLocaleLowerCase("id").includes(q));arr.sort((a,b)=>sort==="title-asc"?String(a.title).localeCompare(String(b.title),"id"):sort==="title-desc"?String(b.title).localeCompare(String(a.title),"id"):sort==="chapters-desc"?(b.chapters?.length||0)-(a.chapters?.length||0):String(b.createdAt||"").localeCompare(String(a.createdAt||"")));document.getElementById("catalogGrid").innerHTML=arr.map(card).join("");const empty=document.getElementById("catalogEmpty");empty.classList.toggle("hidden",arr.length>0);empty.innerHTML=works.length===0?'<div class="symbol">📚</div><h3>Belum ada karya di katalog</h3><p>Jadilah kreator pertama yang mengisi Larya Indonesia.</p><button data-go="publish">Upload karya pertama</button>':'<div class="symbol">🔎</div><h3>Karya tidak ditemukan</h3><p>Coba ubah kata pencarian atau filter yang dipilih.</p><button class="secondary" onclick="clearCatalogFilters()">Hapus semua filter</button>';const cta=empty.querySelector("[data-go]");if(cta)cta.onclick=()=>go("publish");document.getElementById("workCount").textContent=arr.length+" ditemukan · "+works.length+" total karya";if(typeof renderHome==='function')renderHome()}
 function clearCatalogFilters(){document.getElementById("search").value="";document.getElementById("filter").value="";document.getElementById("genreFilter").value="";document.getElementById("authorFilter").value="";document.getElementById("sortWorks").value="newest";renderCatalog()}
 function renderHistory(){const items=readingHistory.filter(x=>works.some(w=>w.id===x.id)).slice(0,30);document.getElementById('historyGrid').innerHTML=items.map(x=>{const w=works.find(y=>y.id===x.id);return '<article class="card"><div class="cardBody"><span class="tag">Terakhir dibaca</span><h3>'+esc(w.title)+'</h3><p>'+esc(w.author||'Kreator Larya')+' · Bagian '+(Number(x.chapter||0)+1)+'</p><p class="small muted">'+esc(new Date(x.at).toLocaleString('id-ID'))+'</p><div class="cardActions"><button onclick="readWork(\''+w.id+'\',true)">Lanjutkan</button></div></div></article>'}).join('');document.getElementById('historyEmpty').classList.toggle('hidden',items.length>0)}
 function renderLibrary(){let arr=works.filter(w=>favs.includes(w.id));document.getElementById('libraryGrid').innerHTML=arr.map(card).join('');document.getElementById('libraryEmpty').classList.toggle('hidden',arr.length>0);renderHistory()}
@@ -105,5 +206,27 @@ document.getElementById('importFile').onchange=e=>{let f=e.target.files[0];if(!f
 function updateConnectionStatus(){const el=document.getElementById('connectionStatus');if(!el)return;const online=navigator.onLine;el.textContent=online?'● Online':'● Offline';el.classList.toggle('offline',!online)}
 window.addEventListener('online',updateConnectionStatus);window.addEventListener('offline',updateConnectionStatus);updateConnectionStatus();
 resetEditor();renderCatalog();renderAccount();if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});const sharedId=new URLSearchParams(location.search).get('karya');if(sharedId){if(works.some(w=>w.id===sharedId))readWork(sharedId);else go('catalog')}
+
+function openHomeCategory(value){go('catalog');document.getElementById('filter').value=value;renderCatalog()}
+function renderHome(){
+ const latest=[...works].sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||''))).slice(0,4);
+ const grid=document.getElementById('homeLatestGrid'),empty=document.getElementById('homeLatestEmpty');
+ if(grid)grid.innerHTML=latest.map(card).join('');
+ if(empty)empty.classList.toggle('hidden',latest.length>0);
+ const groups=new Map();
+ works.filter(w=>String(w.seriesName||'').trim()).forEach(w=>{const key=String(w.seriesName).trim();groups.set(key,(groups.get(key)||0)+1)});
+ const sg=document.getElementById('homeSeriesGrid'),se=document.getElementById('homeSeriesEmpty');
+ if(sg)sg.innerHTML=[...groups.entries()].slice(0,6).map(([name,count])=>'<button class="seriesTile" type="button" data-home-series="'+encodeURIComponent(name)+'"><span class="seriesIcon">▤</span><span><strong>'+esc(name)+'</strong><small>'+count+' karya dalam seri</small></span></button>').join('');
+ if(se)se.classList.toggle('hidden',groups.size>0);
+ const cats=document.getElementById('homeCategories');
+ if(cats){const defaults=['Novel','Cerita Pendek','Komik','Manga','Manhwa','Manhua','Webtoon','Puisi'];const actual=[...new Set(works.map(w=>w.category).filter(Boolean))];const list=[...new Set([...defaults,...actual])];cats.innerHTML='<button type="button" data-home-category="">Semua karya</button>'+list.map(c=>'<button type="button" data-home-category="'+encodeURIComponent(c)+'">'+esc(c)+'</button>').join('');cats.querySelectorAll('[data-home-category]').forEach(b=>b.onclick=()=>openHomeCategory(decodeURIComponent(b.dataset.homeCategory)))}
+ if(sg)sg.querySelectorAll('[data-home-series]').forEach(b=>b.onclick=()=>{go('catalog');document.getElementById('search').value=decodeURIComponent(b.dataset.homeSeries);renderCatalog()});
+}
+
+const themeButton=document.getElementById('themeToggle');
+function applyTheme(dark){document.body.classList.toggle('larya-dark',dark);if(themeButton){themeButton.textContent=dark?'☀':'◐';themeButton.setAttribute('aria-label',dark?'Gunakan tema terang':'Gunakan tema gelap');themeButton.title=dark?'Gunakan tema terang':'Gunakan tema gelap'}}
+let darkTheme=localStorage.getItem('larya_theme')==='dark';applyTheme(darkTheme);
+if(themeButton)themeButton.onclick=()=>{darkTheme=!darkTheme;localStorage.setItem('larya_theme',darkTheme?'dark':'light');applyTheme(darkTheme)};
+renderHome();
 </script>
 </body></html>
