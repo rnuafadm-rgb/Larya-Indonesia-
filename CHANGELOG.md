@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.20.0
+- Restored the established “Seri” wording in the library tab and Creator Studio; the label is not renamed to “Kelompok”.
+- Kept automatic grouping based on connected sequel, prequel, spin-off, and side-story relationships.
+- Updated the service-worker cache namespace to v1.20.0.
+
 ## v1.19.0
 - Replaced the homepage's one-book "series" tiles with relationship-derived work groups; isolated works no longer appear as a one-book group.
 - Renamed the visible library tab to "Kelompok" to distinguish relationship grouping from a publishing category.
