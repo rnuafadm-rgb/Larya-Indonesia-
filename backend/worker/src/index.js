@@ -185,6 +185,82 @@ async function handle(request, env) {
     return user ? json({ user: publicUser(user, env) }) : json({ user: null }, 401);
   }
 
+
+  // Wallet and creator-contract foundation (server-authoritative ledger).
+  if (method === "GET" && path === "/api/wallet") {
+    const user = await requireUser(request, env);
+    const balance = await env.DB.prepare("SELECT COALESCE(SUM(amount),0) AS balance FROM coin_ledger WHERE user_id=?1").bind(user.id).first();
+    const entries = await env.DB.prepare("SELECT id,amount,reason,created_at FROM coin_ledger WHERE user_id=?1 ORDER BY created_at DESC LIMIT 50").bind(user.id).all();
+    return json({ balance: Number(balance?.balance || 0), entries: entries.results || [] });
+  }
+
+  if (method === "GET" && path === "/api/contracts") {
+    const user = await requireUser(request, env);
+    const owner = isConfiguredOwner(user, env);
+    const result = owner
+      ? await env.DB.prepare("SELECT c.*,u.username,w.title AS work_title FROM creator_contracts c JOIN users u ON u.id=c.creator_id JOIN works w ON w.id=c.work_id ORDER BY c.created_at DESC LIMIT 200").all()
+      : await env.DB.prepare("SELECT c.*,w.title AS work_title FROM creator_contracts c JOIN works w ON w.id=c.work_id WHERE c.creator_id=?1 ORDER BY c.created_at DESC LIMIT 100").bind(user.id).all();
+    return json({ contracts: result.results || [] });
+  }
+
+  if (method === "POST" && path === "/api/contracts") {
+    const user = await requireUser(request, env);
+    if (user.role === "reader") return json({ error: "Akun Pembaca tidak dapat mengajukan kontrak." }, 403);
+    const data = await readJson(request);
+    const workId = String(data.workId || "");
+    const terms = typeof data.terms === "string" ? data.terms.trim().slice(0, 5000) : "";
+    const requestedCoins = Number(data.requestedCoins || 0);
+    if (!/^[a-zA-Z0-9_-]{1,80}$/.test(workId) || !terms || !Number.isSafeInteger(requestedCoins) || requestedCoins < 0 || requestedCoins > 1000000000) {
+      return json({ error: "Karya, ketentuan, atau jumlah koin tidak valid." }, 400);
+    }
+    const work = await env.DB.prepare("SELECT id FROM works WHERE id=?1 AND owner_id=?2").bind(workId, user.id).first();
+    if (!work) return json({ error: "Kontrak hanya dapat diajukan untuk karya milik sendiri yang tersimpan di server." }, 404);
+    const pending = await env.DB.prepare("SELECT id FROM creator_contracts WHERE work_id=?1 AND status IN ('pending','accepted') LIMIT 1").bind(workId).first();
+    if (pending) return json({ error: "Karya ini sudah memiliki kontrak yang masih berjalan." }, 409);
+    const id = crypto.randomUUID();
+    await env.DB.prepare("INSERT INTO creator_contracts(id,creator_id,work_id,requested_coins,terms,status) VALUES(?1,?2,?3,?4,?5,'pending')")
+      .bind(id, user.id, workId, requestedCoins, terms).run();
+    return json({ ok: true, id, status: "pending" }, 201);
+  }
+
+  if (path.startsWith("/api/admin/contracts/") && method === "PATCH") {
+    const user = await requireUser(request, env);
+    if (!isConfiguredOwner(user, env)) return json({ error: "Akses khusus pemilik Larya." }, 403);
+    const id = path.slice("/api/admin/contracts/".length);
+    if (!/^[a-zA-Z0-9_-]{1,80}$/.test(id)) return json({ error: "ID kontrak tidak valid." }, 400);
+    const data = await readJson(request);
+    const status = String(data.status || "");
+    const contract = await env.DB.prepare("SELECT * FROM creator_contracts WHERE id=?1").bind(id).first();
+    if (!contract) return json({ error: "Kontrak tidak ditemukan." }, 404);
+    if (!["accepted","rejected","completed"].includes(status)) return json({ error: "Status kontrak tidak valid." }, 400);
+    if (contract.status === "completed" || contract.status === "rejected") return json({ error: "Kontrak yang sudah ditutup tidak dapat diubah." }, 409);
+    if (status === "completed" && contract.status !== "accepted") return json({ error: "Kontrak harus diterima sebelum diselesaikan." }, 409);
+    const reward = data.rewardCoins === undefined ? Number(contract.reward_coins || 0) : Number(data.rewardCoins);
+    if (!Number.isSafeInteger(reward) || reward < 0 || reward > 1000000000) return json({ error: "Nilai hadiah koin tidak valid." }, 400);
+    await env.DB.prepare("UPDATE creator_contracts SET status=?1,reward_coins=?2,reviewed_at=datetime('now'),updated_at=datetime('now') WHERE id=?3")
+      .bind(status, reward, id).run();
+    if (status === "completed" && reward > 0) {
+      await env.DB.prepare("INSERT OR IGNORE INTO coin_ledger(id,user_id,amount,reason,reference_type,reference_id) VALUES(?1,?2,?3,?4,'contract',?5)")
+        .bind(crypto.randomUUID(), contract.creator_id, reward, "Hadiah kontrak karya selesai", id).run();
+    }
+    return json({ ok: true, id, status, rewardCoins: reward });
+  }
+
+  if (method === "POST" && path === "/api/admin/coins") {
+    const user = await requireUser(request, env);
+    if (!isConfiguredOwner(user, env)) return json({ error: "Akses khusus pemilik Larya." }, 403);
+    const data = await readJson(request);
+    const targetId = String(data.userId || "");
+    const amount = Number(data.amount);
+    const reason = typeof data.reason === "string" ? data.reason.trim().slice(0, 300) : "";
+    if (!targetId || !Number.isSafeInteger(amount) || amount === 0 || Math.abs(amount) > 1000000000 || !reason) return json({ error: "Pengguna, jumlah, dan alasan transaksi wajib valid." }, 400);
+    const target = await env.DB.prepare("SELECT id FROM users WHERE id=?1").bind(targetId).first();
+    if (!target) return json({ error: "Pengguna tidak ditemukan." }, 404);
+    await env.DB.prepare("INSERT INTO coin_ledger(id,user_id,amount,reason,reference_type,reference_id) VALUES(?1,?2,?3,?4,'admin',?5)")
+      .bind(crypto.randomUUID(), targetId, amount, reason, crypto.randomUUID()).run();
+    return json({ ok: true });
+  }
+
   if (method === "GET" && path === "/api/admin/works") {
     const user = await requireUser(request, env);
     if (!isConfiguredOwner(user, env)) return json({ error: 'Akses khusus pemilik Larya.' }, 403);
