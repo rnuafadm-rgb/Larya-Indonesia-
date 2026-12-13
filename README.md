@@ -2,7 +2,7 @@
 
 **Larya Indonesia** adalah ruang membaca dan menerbitkan karya kreatif: novel, cerita pendek, komik, manga, manhwa, manhua, webtoon, puisi, naskah, visual novel, dan format lain.
 
-## Status — v1.9.0 (riwayat membaca lokal, data masih lokal)
+## Status — v1.11.0 (tampilan rak buku, data masih lokal)
 
 Fitur yang sudah tersedia pada prototipe:
 - Katalog lokal, pencarian, dan filter kategori.
@@ -60,6 +60,10 @@ Situs dirancang responsif untuk ponsel Android dan desktop. Buka beranda, pilih 
 
 Pada v1.9.0, akun, sesi, peran, karya, draft, bookmark, tema pembaca, riwayat, dan progres bacaan masih tersimpan di browser perangkat. Akun tidak memerlukan Gmail atau email, tetapi hanya berlaku pada browser/perangkat tempat akun dibuat. Ini belum merupakan autentikasi server dan belum dapat dipakai lintas perangkat. Jangan gunakan kata sandi yang sama dengan akun penting lain.
 
+
+## Tampilan v1.11.0
+
+Beranda kini memakai struktur rak buku: panel sambutan ringkas, kategori horizontal, daftar buku terbaru, dan kumpulan seri. Header menyediakan navigasi ringkas, akses akun, status koneksi, serta tombol tema terang/gelap. Daftar buku dan seri di beranda diambil dari data lokal yang sudah ada.
 
 ## Fondasi backend server (belum aktif)
 
