@@ -2,7 +2,7 @@
 
 **Larya Indonesia** adalah ruang membaca dan menerbitkan karya kreatif: novel, cerita pendek, komik, manga, manhwa, manhua, webtoon, puisi, naskah, visual novel, dan format lain.
 
-## Status — v1.12.0 (tata letak rak buku dan detail karya, data masih lokal)
+## Status — v1.12.1 (penyempurnaan teks antarmuka, data masih lokal)
 
 Fitur yang sudah tersedia pada prototipe:
 - Katalog lokal, pencarian, dan filter kategori.
@@ -65,7 +65,9 @@ Situs dirancang responsif untuk ponsel Android dan desktop. Buka beranda, pilih 
 Pada v1.9.0, akun, sesi, peran, karya, draft, bookmark, tema pembaca, riwayat, dan progres bacaan masih tersimpan di browser perangkat. Akun tidak memerlukan Gmail atau email, tetapi hanya berlaku pada browser/perangkat tempat akun dibuat. Ini belum merupakan autentikasi server dan belum dapat dipakai lintas perangkat. Jangan gunakan kata sandi yang sama dengan akun penting lain.
 
 
-## Tampilan v1.12.0
+## Tampilan v1.12.1
+
+Teks tombol, pesan, label, petunjuk, dan peringatan telah disunting agar lebih konsisten dan mudah dipahami. Istilah “Studio Kreator”, “draf”, “cadangan”, “penanda bab”, dan “riwayat bacaan” digunakan secara konsisten. Petunjuk juga menjelaskan dengan tepat bahwa fitur online dan sinkronisasi belum aktif.
 
 Beranda mengikuti urutan visual referensi rak buku: header identitas di bagian atas, dompet koin informatif, tombol tema, switch **Buku / Seri** di tengah, lalu grid sampul buku. Tab Seri menyusun karya dalam rak dengan punggung buku, nama seri, dan jumlah buku.
 
@@ -75,11 +77,11 @@ Tampilan ini mengikuti posisi dan urutan pada screenshot referensi yang diberika
 
 ## Fondasi backend server (belum aktif)
 
-Repository kini juga memuat rancangan backend di [backend/worker](./backend/worker/README.md): API Cloudflare Worker, skema D1, akun username/kata sandi tanpa Gmail, sesi cookie HttpOnly, serta operasi dasar karya. **Ini baru fondasi kode, bukan layanan online yang sudah berjalan.** Frontend v1.9.0 masih menggunakan penyimpanan lokal. Untuk mengaktifkannya dibutuhkan proyek Cloudflare, database D1, konfigurasi origin/domain, deployment Worker, pengujian keamanan, dan integrasi frontend. Jangan memasukkan rahasia server ke repository.
+Repository kini juga memuat rancangan backend di [backend/worker](./backend/worker/README.md): API Cloudflare Worker, skema D1, akun username/kata sandi tanpa Gmail, sesi cookie HttpOnly, serta operasi dasar karya. **Ini baru fondasi kode, bukan layanan online yang sudah berjalan.** Frontend v1.12.1 masih menggunakan penyimpanan lokal. Untuk mengaktifkannya dibutuhkan proyek Cloudflare, database D1, konfigurasi origin/domain, deployment Worker, pengujian keamanan, dan integrasi frontend. Jangan memasukkan rahasia server ke repository.
 
 ## Batasan yang perlu diketahui
 
-**v1.9.0 belum menjadi platform multi-pengguna online.** Data karya tersimpan di penyimpanan lokal browser. Tautan khusus saat ini adalah rute ke karya pada situs, tetapi orang lain belum otomatis dapat membaca karya jika data tersebut belum tersedia di browser mereka. Karya yang dibuat di satu perangkat tidak otomatis muncul di perangkat orang lain.
+**v1.12.1 belum menjadi platform multi-pengguna online.** Data karya tersimpan di penyimpanan lokal browser. Tautan khusus saat ini adalah rute ke karya pada situs, tetapi orang lain belum otomatis dapat membaca karya jika data tersebut belum tersedia di browser mereka. Karya yang dibuat di satu perangkat tidak otomatis muncul di perangkat orang lain.
 
 Database online, sinkronisasi, profil publik, komentar, komunitas, unggah gambar komik ke server, moderasi, dan monetisasi belum aktif. Akun lokal tidak dapat dipulihkan jika data browser terhapus atau perangkat berganti. Jangan memasukkan kata sandi atau data pribadi ke kolom karya. Ekspor backup secara berkala.
 
